@@ -2,128 +2,121 @@
 
 @layer base {
   :root {
-    /* Fondos luminosos y orgánicos */
-    --bg-page: #FAF9F6;           /* Blanco cálido hueso / papel fino */
-    --bg-surface: #FFFFFF;        /* Blanco puro para tarjetas elevadas */
-    --bg-subtle: #F1F5F9;         /* Gris/celeste muy suave para contrastes */
-    --bg-warm-tint: #FFFDF9;      /* Tinte arena solar */
+    /* Paleta Base #771150 + Azul Celeste */
+    --plum-base: #771150;
+    --plum-deep: #520A37;
+    --plum-soft: #F9EFF5;
 
-    /* Celeste Argentino Luminoso & Humano */
-    --sky-primary: #0284C7;       /* Celeste argentino profesional y profundo */
-    --sky-vibrant: #38BDF8;       /* Celeste cielo luminoso */
-    --sky-soft: #E0F2FE;          /* Celeste pastel para fondos y chips */
-    --sky-glow: rgba(56, 189, 248, 0.15);
+    --sky-ice: #EAF4FF;
+    --sky-soft: #D6E9FF;
+    --sky-accent: #5BA4FF;
+    --sky-accent-hover: #3D8DF5;
+    --sky-light: #96CEFF;
 
-    /* Dorado Solar Puro (Sol de Mayo / Oro Noble - Cero naranja) */
-    --gold-primary: #D4AF37;      /* Oro clásico elegante */
-    --gold-vibrant: #E5C158;      /* Oro brillante / reflejo de luz */
-    --gold-deep: #B8860B;         /* Oro sombra / acento tipográfico legible */
-    --gold-soft: #FEF9EE;         /* Fondo dorado suave / champagne */
-    --gold-border: #F1DEAC;       /* Borde dorado sutil */
-    --gold-glow: rgba(212, 175, 55, 0.25);
-
-    /* Tipografía y Contraste Cálido */
-    --text-heading: #0F172A;      /* Azul noche carbón profundo para títulos */
-    --text-body: #334155;         /* Pizarra suave de alta legibilidad para párrafos */
-    --text-muted: #64748B;        /* Gris medio para metadatos y notas */
-    --text-subtle: #94A3B8;       /* Gris claro para detalles secundarios */
-
-    /* Bordes y Sombras Táctiles */
-    --border-subtle: rgba(15, 23, 42, 0.07);
-    --border-focus: rgba(2, 132, 199, 0.35);
+    /* Tintas */
+    --ink-primary: #2B081E;
+    --ink-secondary: #4D3344;
+    --ink-muted: #6E5666;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-body);
+    background-color: #F6F4FA;
+    color: var(--ink-secondary);
     color-scheme: light;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    color: var(--text-heading);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     letter-spacing: -0.025em;
   }
 
   ::selection {
-    background-color: #BAE6FD;
-    color: #0F172A;
+    background-color: #96CEFF;
+    color: #2B081E;
   }
 }
 
-/* Tarjetas táctiles estilo Papel & Estudio de Diseño */
-.paper-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03), 0 1px 4px 0 rgba(15, 23, 42, 0.02);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+.font-editorial-italic {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
 }
 
-.paper-card:hover {
+/* Superficies Translúcidas / Vidrio Esmerilado */
+.glass-light {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 32px -12px rgba(119, 17, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.glass-light:hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(91, 164, 255, 0.55);
   transform: translateY(-3px);
-  border-color: rgba(2, 132, 199, 0.25);
-  box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.07), 0 4px 12px 0 rgba(2, 132, 199, 0.04);
+  box-shadow: 0 18px 40px -14px rgba(119, 17, 80, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* Botón Oro Solar Noble (Brillo fino sin tonalidad naranja) */
-.btn-gold {
-  background: linear-gradient(135deg, #F9DF88 0%, #ECC35B 45%, #D4AF37 100%);
-  color: #1A1302;
-  border: 1px solid #E8C360;
-  box-shadow: 0 4px 14px -2px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.glass-plum {
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 8px 30px -10px rgba(32, 4, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.btn-gold:hover {
-  background: linear-gradient(135deg, #FFF0B3 0%, #F5CE68 45%, #E5BE45 100%);
-  box-shadow: 0 8px 25px -4px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+.glass-plum:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(150, 206, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+/* Botones Pill */
+.btn-pill-sky {
+  background-color: rgba(91, 164, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px -4px rgba(91, 164, 255, 0.45);
+}
+
+.btn-pill-sky:hover {
+  background-color: var(--sky-accent-hover);
   transform: translateY(-1.5px);
+  box-shadow: 0 10px 26px -4px rgba(91, 164, 255, 0.55);
 }
 
-.btn-gold:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+.btn-pill-plum {
+  background-color: rgba(119, 17, 80, 0.92);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Botón Celeste Humano / Calmo */
-.btn-sky {
-  background: #FFFFFF;
-  color: #0369A1;
-  border: 1px solid #BAE6FD;
-  box-shadow: 0 2px 8px -1px rgba(2, 132, 199, 0.08);
-  transition: all 0.3s ease;
+.btn-pill-plum:hover {
+  background-color: var(--plum-deep);
+  transform: translateY(-1px);
 }
 
-.btn-sky:hover {
-  background: #F0F9FF;
-  border-color: #38BDF8;
-  color: #0284C7;
+.btn-pill-outline-light {
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 9999px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-pill-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: #FFFFFF;
   transform: translateY(-1.5px);
-}
-
-/* Gradientes Editoriales para Texto */
-.text-gradient-sky {
-  background: linear-gradient(135deg, #0369A1 0%, #0284C7 50%, #0EA5E9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-gold {
-  background: linear-gradient(135deg, #B8860B 0%, #CFA028 50%, #D4AF37 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Insignia / Sello artesanal 'Handcrafted' */
-.stamp-badge {
-  background: #FEF9EE;
-  border: 1px solid #F1DEAC;
-  color: #8D6607;
-}
-
-/* Glow suave de fondo para luz natural */
-.sun-glow {
-  background: radial-gradient(circle, rgba(254, 240, 199, 0.5) 0%, rgba(240, 249, 255, 0.3) 50%, transparent 70%);
 }

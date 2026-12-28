@@ -1,68 +1,36 @@
-export interface ProcessStep {
+export interface PillarItem {
   number: string;
   title: string;
   description: string;
 }
 
-export interface ValuePillar {
-  icon: "message" | "lock" | "users";
-  title: string;
-  description: string;
-}
-
-export interface AboutSectionData {
-  badge: string;
-  title: string;
-  subtitle: string;
-  pillars: ValuePillar[];
-  processTitle: string;
-  steps: ProcessStep[];
-}
-
-export const aboutData: AboutSectionData = {
-  badge: "Nuestra forma de trabajo",
-  title: "Tecnología sin rodeos ni complicaciones",
-  subtitle:
-    "Trabajamos con un modelo simple y cercano, enfocado en darte soluciones que puedas aprovechar desde el primer día.",
+export const aboutData = {
+  eyebrow: "Nosotros",
+  titleBefore: "Tecnología hecha con ",
+  titleItalic: "criterio humano",
+  titleAfter: " y sin vueltas",
+  paragraphs: [
+    "En Altitud somos un estudio de diseño e ingeniería de software en Buenos Aires. Trabajamos junto a pymes y empresas en crecimiento que superaron las planillas de cálculo, pero no quieren sistemas enlatados rígidos ni burocracia de consultora grande.",
+    "Nos involucramos en entender cómo trabaja tu equipo de verdad para construir herramientas simples, rápidas y duraderas, con código 100% propio.",
+  ],
   pillars: [
     {
-      icon: "message",
-      title: "Trato directo y sin intermediarios",
+      number: "01",
+      title: "Conversación directa, sin intermediarios",
       description:
-        "Hablas mano a mano con quienes diseñan y programan tu sistema. Sin tecnicismos confusos.",
+        "Hablás desde el día uno con las mismas personas que diseñan la interfaz y escriben el código.",
     },
     {
-      icon: "lock",
-      title: "El código es 100% tuyo",
+      number: "02",
+      title: "Entregas quincenales que podés probar",
       description:
-        "Sin ataduras ni licencias abusivas. Eres dueño total de tu software, datos y accesos.",
+        "No desaparecemos por meses: cada dos semanas ves avances reales en funcionamiento.",
     },
     {
-      icon: "users",
-      title: "Acompañamiento y capacitación",
+      number: "03",
+      title: "Propiedad total y acompañamiento",
       description:
-        "Enseñamos a tu equipo a usar el sistema con paciencia y estamos disponibles para cualquier duda.",
+        "El software, la base de datos y el código fuente son 100% tuyos. Capacitamos a tu equipo paso a paso.",
     },
-  ],
-  processTitle: "Cómo lo hacemos realidad en 3 pasos",
-  steps: [
-    {
-      number: "1",
-      title: "Conversación & Diagnóstico",
-      description:
-        "Escuchamos cómo funciona tu negocio y definimos juntos la forma más simple de resolverlo.",
-    },
-    {
-      number: "2",
-      title: "Diseño & Desarrollo Ágil",
-      description:
-        "Ves avances reales cada 2 semanas y pruebas el sistema antes de que salga a producción.",
-    },
-    {
-      number: "3",
-      title: "Lanzamiento & Capacitación",
-      description:
-        "Ponemos todo en marcha de forma segura y capacitamos a tu equipo paso a paso.",
-    },
-  ],
+  ] as PillarItem[],
 };

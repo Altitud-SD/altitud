@@ -1,15 +1,14 @@
-export interface HeroMetric {
-  value: string;
-  suffix?: string;
+export interface HeroHighlight {
   label: string;
+  detail: string;
 }
 
 export interface HeroData {
-  badge: string;
+  eyebrow: string;
   headline: {
-    start: string;
-    highlight: string;
-    end: string;
+    before: string;
+    italicBlue: string;
+    after: string;
   };
   subtitle: string;
   ctaPrimary: {
@@ -20,41 +19,38 @@ export interface HeroData {
     label: string;
     href: string;
   };
-  metrics: HeroMetric[];
+  highlights: HeroHighlight[];
 }
 
 export const heroData: HeroData = {
-  badge: "Software a medida • Simple y humano",
+  eyebrow: "Software a medida • Buenos Aires",
   headline: {
-    start: "Desarrollamos el software que tu empresa necesita para ",
-    highlight: "trabajar mejor y crecer",
-    end: ".",
+    before: "Creamos el software que tu empresa necesita para ",
+    italicBlue: "trabajar más simple",
+    after: ".",
   },
   subtitle:
-    "Eliminamos las planillas eternas y los procesos manuales con plataformas web y aplicaciones a medida, intuitivas y fáciles de usar.",
+    "Diseñamos y programamos plataformas web, aplicaciones móviles y automatizaciones claras, pensadas para la forma real en que opera tu equipo.",
   ctaPrimary: {
-    label: "Pedir propuesta gratuita",
+    label: "Pedir presupuesto",
     href: "#contacto",
   },
   ctaSecondary: {
-    label: "Ver servicios",
-    href: "#servicios",
+    label: "Ver casos reales",
+    href: "#casos",
   },
-  metrics: [
+  highlights: [
     {
-      value: "+15",
-      suffix: "hs/sem",
-      label: "Ahorradas por persona en tareas manuales",
+      label: "100% código propio",
+      detail: "Sin licencias atadas ni costos por usuario.",
     },
     {
-      value: "100",
-      suffix: "%",
-      label: "Adaptado a tus procesos y tu equipo",
+      label: "Avances cada 15 días",
+      detail: "Probás el sistema funcionando desde el primer mes.",
     },
     {
-      value: "0",
-      suffix: " errores",
-      label: "En carga y sincronización de datos",
+      label: "Trato directo",
+      detail: "Hablás mano a mano con quienes diseñan y programan.",
     },
   ],
 };
