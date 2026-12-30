@@ -1,0 +1,69 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  type: "browser" | "mobile";
+  domain?: string;
+  size?: "card" | "hero";
+}
+
+const { src, alt, type, size = "card" } = Astro.props;
+const isHero = size === "hero";
+---
+
+{type === "browser" ? (
+  <div class={`w-full mx-auto select-none ${isHero ? "max-w-4xl" : "max-w-xl"}`}>
+    <!-- Laptop Lid / Display -->
+    <div class="relative mx-auto w-[92%] rounded-t-[18px] sm:rounded-t-[22px] bg-[#161922] p-[8px] sm:p-[11px] pb-[10px] sm:pb-[13px] shadow-[0_20px_50px_-15px_rgba(16,24,40,0.35)] ring-1 ring-white/15">
+      <!-- Subtle Webcam Dot -->
+      <div class="mx-auto mb-1.5 w-1.5 h-1.5 rounded-full bg-[#2E3446] ring-1 ring-white/10" aria-hidden="true"></div>
+
+      <!-- Display Screen -->
+      <div class="relative overflow-hidden rounded-[8px] sm:rounded-[10px] bg-white ring-1 ring-black/20">
+        <img
+          src={src}
+          alt={alt}
+          loading={isHero ? "eager" : "lazy"}
+          class="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+        />
+        <!-- Subtle top-left glass reflection -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/[0.06]" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Laptop Aluminum Base Deck -->
+    <div class="relative mx-auto w-full h-[12px] sm:h-[16px] rounded-b-[14px] rounded-t-[2px] bg-gradient-to-b from-[#E5E9F0] via-[#CBD3DF] to-[#9AA5B6] shadow-[0_14px_26px_-10px_rgba(16,24,40,0.4)] border-t border-white/80">
+      <!-- Thumb Notch -->
+      <div class="mx-auto w-[16%] h-[4px] sm:h-[5px] rounded-b-md bg-gradient-to-b from-[#94A3B8] to-[#B6C0CE]" aria-hidden="true"></div>
+    </div>
+  </div>
+) : (
+  <div class={`w-full mx-auto flex justify-center select-none ${isHero ? "py-2" : ""}`}>
+    <!-- Realistic Smartphone Body -->
+    <div class={`relative ${isHero ? "w-[260px] sm:w-[290px]" : "w-[210px] sm:w-[235px]"} aspect-[9/19.2] rounded-[36px] sm:rounded-[40px] bg-[#161922] p-[8px] sm:p-[10px] shadow-[0_28px_55px_-14px_rgba(16,24,40,0.42),0_0_0_1px_rgba(255,255,255,0.18)]`}>
+      <!-- Side Hardware Buttons -->
+      <span class="absolute -left-[2.5px] top-[20%] w-[2.5px] h-6 rounded-l-sm bg-[#2D3342]" aria-hidden="true"></span>
+      <span class="absolute -left-[2.5px] top-[29%] w-[2.5px] h-10 rounded-l-sm bg-[#2D3342]" aria-hidden="true"></span>
+      <span class="absolute -left-[2.5px] top-[40%] w-[2.5px] h-10 rounded-l-sm bg-[#2D3342]" aria-hidden="true"></span>
+      <span class="absolute -right-[2.5px] top-[31%] w-[2.5px] h-14 rounded-r-sm bg-[#2D3342]" aria-hidden="true"></span>
+
+      <!-- Edge-to-Edge Screen -->
+      <div class="relative w-full h-full rounded-[28px] sm:rounded-[31px] overflow-hidden bg-[#F4EFE6]">
+        <!-- Dynamic Island -->
+        <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-[32%] h-[16px] sm:h-[18px] rounded-full bg-[#0D0F14] z-20 flex items-center justify-end pr-2 shadow-xs" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-[#1C2438] ring-1 ring-white/10"></span>
+        </div>
+
+        <img
+          src={src}
+          alt={alt}
+          loading={isHero ? "eager" : "lazy"}
+          class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+        />
+
+        <!-- Subtle screen glass sheen -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/[0.08] z-10" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+)}

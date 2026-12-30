@@ -31,10 +31,10 @@ export const siteConfig: SiteConfig = {
     calendlyUrl: "https://calendar.google.com",
   },
   navigation: [
-    { label: "Servicios", href: "#servicios" },
-    { label: "Casos", href: "#casos" },
-    { label: "Clientes", href: "#clientes" },
-    { label: "Nosotros", href: "#nosotros" },
+    { label: "Servicios", href: "/#servicios" },
+    { label: "Casos", href: "/#casos" },
+    { label: "Clientes", href: "/#clientes" },
+    { label: "Nosotros", href: "/#nosotros" },
   ],
   footer: {
     copyright: "© Altitud 2026. Software a medida diseñado y programado en Argentina.",

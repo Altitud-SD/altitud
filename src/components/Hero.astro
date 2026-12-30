@@ -4,18 +4,17 @@ import Header from "./Header.astro";
 ---
 
 <div class="bg-gradient-to-b from-[#173363]/94 via-[#3D76BD]/86 to-[#EA6F4D]/88 text-white pb-16 sm:pb-24 relative overflow-hidden">
-  <!-- Capas luminosas estilo amanecer/atardecer detrás del vidrio -->
+  <!-- Capas luminosas estilo amanecer/atardecer -->
   <div class="pointer-events-none absolute -top-24 -left-16 w-[480px] h-[480px] rounded-full bg-[#74BCFF]/32 blur-[120px]" aria-hidden="true"></div>
   <div class="pointer-events-none absolute top-14 right-[-10%] w-[520px] h-[520px] rounded-full bg-[#FF885B]/34 blur-[120px]" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -bottom-24 left-1/3 w-[520px] h-[340px] rounded-full bg-[#FFB48A]/35 blur-[110px]" aria-hidden="true"></div>
-  <!-- Cuadrícula sutil para acentuar profundidad translúcida -->
-  <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,#000_65%,transparent_100%)]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,#000_65%,transparent_100%)]" aria-hidden="true"></div>
 
   <Header />
 
   <section class="pt-14 sm:pt-20 max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-    <!-- Minimal Eyebrow Glass Pill -->
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/14 backdrop-blur-md border border-white/28 text-[12px] font-medium text-[#FFF6F0] mb-7">
+    <!-- Minimal Eyebrow -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-[12px] font-medium text-[#FFF6F0] mb-7">
       <span class="w-1.5 h-1.5 rounded-full bg-[#FFB28A]"></span>
       <span>{heroData.eyebrow}</span>
     </div>
@@ -46,14 +45,14 @@ import Header from "./Header.astro";
       </a>
     </div>
 
-    <!-- Minimalist Frosted Glass Highlight Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-      {heroData.highlights.map((item) => (
-        <div class="glass-horizon rounded-2xl p-5">
+    <!-- Integrated Hairline-Divided Highlights (No Boxes) -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/20 border-t border-white/20 pt-8 text-left">
+      {heroData.highlights.map((item, idx) => (
+        <div class={`py-4 sm:py-1 ${idx === 0 ? "sm:pr-7" : idx === 1 ? "sm:px-7" : "sm:pl-7"}`}>
           <div class="text-[14.5px] font-bold text-[#FFE1CE] mb-1">
             {item.label}
           </div>
-          <p class="text-[13px] text-white/88 leading-snug">
+          <p class="text-[13px] text-white/85 leading-snug">
             {item.detail}
           </p>
         </div>

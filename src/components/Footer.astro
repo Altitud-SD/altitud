@@ -11,7 +11,7 @@ import BrandName from "./ui/BrandName.astro";
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/15">
       <!-- Brand Wordmark Only (sin logo, con L en cursiva, en coral) -->
       <div>
-        <a href="#" class="inline-block text-[22px] text-[#F06449] mb-1.5 focus:outline-none">
+        <a href="/" class="inline-block text-[22px] text-[#F06449] mb-1.5 focus:outline-none">
           <BrandName />
         </a>
         <p class="text-[13px] text-white/80">
@@ -26,7 +26,7 @@ import BrandName from "./ui/BrandName.astro";
             {item.label}
           </a>
         ))}
-        <a href="#contacto" class="hover:text-[#FFB28A] transition-colors">
+        <a href="/#contacto" class="hover:text-[#FFB28A] transition-colors">
           Contacto
         </a>
         <a href={`mailto:${siteConfig.contact.email}`} class="text-[#FFB28A] font-semibold hover:underline">

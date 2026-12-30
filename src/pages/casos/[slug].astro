@@ -1,0 +1,223 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import DeviceMockup from "../../components/ui/DeviceMockup.astro";
+import { caseStudiesData, type CaseStudyItem } from "../../data/cases";
+
+export function getStaticPaths() {
+  return caseStudiesData.cases.map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+interface Props {
+  study: CaseStudyItem;
+}
+
+const { study } = Astro.props;
+const otherCases = caseStudiesData.cases.filter((c) => c.slug !== study.slug);
+---
+
+<Layout
+  title={`${study.name} — Caso de Estudio | Altitud`}
+  description={study.subtitle}
+>
+  <main class="flex-1">
+    <!-- Top Case Hero -->
+    <div class="bg-gradient-to-b from-[#173363]/94 via-[#3D76BD]/86 to-[#EA6F4D]/88 text-white pb-24 sm:pb-32 relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 -left-16 w-[440px] h-[440px] rounded-full bg-[#74BCFF]/30 blur-[120px]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-14 right-[-10%] w-[480px] h-[480px] rounded-full bg-[#FF885B]/32 blur-[120px]" aria-hidden="true"></div>
+
+      <Header />
+
+      <section class="pt-10 sm:pt-14 max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+          <a
+            href="/#casos"
+            class="inline-flex items-center gap-2 text-[13px] font-medium text-white/85 hover:text-white transition-colors"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Volver a casos</span>
+          </a>
+
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/14 backdrop-blur-md border border-white/28 text-[12px] font-semibold text-[#FFF6F0]">
+            <span>{study.country}</span>
+          </span>
+        </div>
+
+        <h1 class="text-[36px] sm:text-[50px] font-bold text-white tracking-[-0.03em] leading-[1.1] mb-4">
+          {study.name}
+        </h1>
+        <p class="text-[17px] sm:text-[21px] font-medium text-[#FFE1CE] leading-snug mb-5 max-w-3xl">
+          {study.subtitle}
+        </p>
+        <p class="text-[14.5px] sm:text-[15.5px] text-white/88 leading-relaxed max-w-3xl">
+          {study.longDescription}
+        </p>
+      </section>
+    </div>
+
+    <!-- Floating Realistic Hardware Mockup (No Outer Box) -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 -mt-14 sm:-mt-20 mb-16 sm:mb-20 relative z-20">
+      <DeviceMockup
+        src={study.image}
+        alt={study.imageAlt}
+        type={study.mockupType}
+        domain={study.mockupDomain}
+        size="hero"
+      />
+    </section>
+
+    <!-- Integrated Editorial Details (No Card Boxes) -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        
+        <!-- Left Rail: Client, Service & Country -->
+        <aside class="lg:col-span-4 divide-y divide-[#142442]/12 border-y border-[#142442]/12">
+          <div class="py-5">
+            <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] mb-1.5">
+              Cliente
+            </span>
+            <p class="text-[15.5px] font-bold text-[#142442]">
+              {study.client}
+            </p>
+          </div>
+
+          <div class="py-5">
+            <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] mb-1.5">
+              Servicio
+            </span>
+            <p class="text-[15.5px] font-bold text-[#142442] leading-snug">
+              {study.service}
+            </p>
+          </div>
+
+          <div class="py-5">
+            <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] mb-1.5">
+              País
+            </span>
+            <p class="text-[15.5px] font-bold text-[#142442]">
+              {study.country}
+            </p>
+          </div>
+        </aside>
+
+        <!-- Right Editorial Narrative -->
+        <div class="lg:col-span-8 divide-y divide-[#142442]/12 border-y border-[#142442]/12">
+          <div class="py-6 sm:py-7">
+            <p class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#3682EB] mb-2.5">
+              Objetivo
+            </p>
+            <p class="text-[15px] text-[#3B4D6B] leading-relaxed">
+              {study.objective}
+            </p>
+          </div>
+
+          <div class="py-6 sm:py-7">
+            <p class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E85A3C] mb-2.5">
+              Solución
+            </p>
+            <p class="text-[15px] text-[#3B4D6B] leading-relaxed">
+              {study.solution}
+            </p>
+          </div>
+
+          <div class="py-6 sm:py-7">
+            <p class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#142442] mb-3.5">
+              Cambios positivos para el cliente
+            </p>
+            <ul class="space-y-2.5">
+              {study.positiveChanges.map((item) => (
+                <li class="flex items-start gap-3 text-[14.5px] text-[#142442] leading-relaxed">
+                  <span class="text-[#E85A3C] font-bold mt-0.5">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Integrated CTA Row -->
+      <div class="mt-12 pt-8 border-t border-[#142442]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-[19px] font-bold text-[#142442] mb-1">
+            ¿Querés desarrollar un proyecto similar?
+          </h2>
+          <p class="text-[13.5px] text-[#3B4D6B]">
+            Contanos tu operación y diseñamos una solución a medida.
+          </p>
+        </div>
+        <a
+          href="/#contacto"
+          class="btn-pill-coral px-6 py-3 text-[13.5px] font-semibold shrink-0 inline-flex items-center gap-2"
+        >
+          <span>Solicitar propuesta</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Other Cases (Integrated Rows, No Boxes) -->
+    <section class="bg-gradient-to-br from-[#DCEEFF]/45 via-[#E8F3FF]/35 to-[#FFE9DC]/40 backdrop-blur-xs border-t border-white/70 py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-[#142442]/10 mb-10">
+          <div>
+            <p class="text-[12px] font-bold uppercase tracking-[0.14em] text-[#3682EB] mb-2">
+              Portafolio
+            </p>
+            <h2 class="text-[28px] sm:text-[36px] font-bold text-[#142442] tracking-[-0.025em]">
+              Otros <span class="font-editorial-italic font-normal text-[#E85A3C]">casos</span>
+            </h2>
+          </div>
+          <a
+            href="/#casos"
+            class="text-[13px] font-semibold text-[#142442] hover:text-[#E85A3C] transition-colors"
+          >
+            Ver todos →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+          {otherCases.map((other) => (
+            <article class="group flex flex-col justify-between">
+              <div>
+                <div class="mb-6">
+                  <DeviceMockup
+                    src={other.image}
+                    alt={other.imageAlt}
+                    type={other.mockupType}
+                    domain={other.mockupDomain}
+                  />
+                </div>
+                <p class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#3682EB] mb-1.5">
+                  {other.forWhom}
+                </p>
+                <h3 class="text-[21px] font-bold text-[#142442] mb-2">
+                  {other.name}
+                </h3>
+                <p class="text-[13.5px] text-[#3B4D6B] leading-relaxed mb-5">
+                  {other.shortDescription}
+                </p>
+              </div>
+
+              <div>
+                <a
+                  href={`/casos/${other.slug}`}
+                  class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#142442]/25 bg-white/70 hover:bg-[#E85A3C] hover:border-[#E85A3C] hover:text-white text-[#142442] text-[12.5px] font-semibold transition-all"
+                >
+                  <span>Ver caso</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

@@ -3,78 +3,62 @@ import { contactData } from "../data/contact";
 import { siteConfig } from "../data/site";
 ---
 
-<section id="contacto" class="bg-transparent py-16 sm:py-24 relative">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+<section id="contacto" class="bg-transparent py-20 sm:py-28 relative">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
     
-    <!-- Left Column: Direct Info -->
+    <!-- Left Column: Integrated Direct Info (No Separate Boxes) -->
     <div class="lg:col-span-5">
-      <div class="inline-block px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/85 text-[#E85A3C] text-[12px] font-semibold mb-4">
+      <p class="text-[12px] font-bold uppercase tracking-[0.14em] text-[#E85A3C] mb-3">
         {contactData.eyebrow}
-      </div>
-      <h2 class="text-[30px] sm:text-[38px] font-bold text-[#142442] tracking-[-0.03em] leading-[1.15] mb-4">
-        {contactData.titleBefore}<span class="font-editorial-italic font-normal text-[34px] sm:text-[42px] text-[#E85A3C]">{contactData.titleItalic}</span>
+      </p>
+      <h2 class="text-[32px] sm:text-[40px] font-bold text-[#142442] tracking-[-0.03em] leading-[1.12] mb-4">
+        {contactData.titleBefore}<span class="font-editorial-italic font-normal text-[36px] sm:text-[44px] text-[#E85A3C]">{contactData.titleItalic}</span>
       </h2>
       <p class="text-[14.5px] text-[#3B4D6B] leading-relaxed mb-8">
         {contactData.subtitle}
       </p>
 
-      <div class="space-y-3.5 text-[13.5px]">
+      <div class="divide-y divide-[#142442]/10 border-y border-[#142442]/10 text-[13.5px]">
         <a
           href={`mailto:${siteConfig.contact.email}`}
-          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#142442]"
+          class="py-4 flex items-center justify-between gap-3 text-[#142442] hover:text-[#E85A3C] transition-colors"
         >
-          <span class="w-9 h-9 rounded-xl bg-[#EAF4FF]/90 text-[#3682EB] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect width="20" height="16" x="2" y="4" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-          </span>
           <div>
-            <div class="text-[11px] font-semibold text-[#5F708C]">Email directo</div>
-            <div class="font-semibold">{siteConfig.contact.email}</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#5F708C]">Email directo</div>
+            <div class="font-semibold mt-0.5">{siteConfig.contact.email}</div>
           </div>
+          <span aria-hidden="true">→</span>
         </a>
 
         <a
           href={contactData.directWhatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#142442]"
+          class="py-4 flex items-center justify-between gap-3 text-[#142442] hover:text-[#E85A3C] transition-colors"
         >
-          <span class="w-9 h-9 rounded-xl bg-[#FFF0E8]/90 text-[#E85A3C] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-          </span>
           <div>
-            <div class="text-[11px] font-semibold text-[#5F708C]">WhatsApp</div>
-            <div class="font-semibold">{contactData.directWhatsappText} →</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#5F708C]">WhatsApp</div>
+            <div class="font-semibold mt-0.5">{contactData.directWhatsappText}</div>
           </div>
+          <span aria-hidden="true">→</span>
         </a>
 
         <a
           href={contactData.directCalendarUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#142442]"
+          class="py-4 flex items-center justify-between gap-3 text-[#142442] hover:text-[#3682EB] transition-colors"
         >
-          <span class="w-9 h-9 rounded-xl bg-[#EAF4FF]/90 text-[#3682EB] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-              <line x1="16" x2="16" y1="2" y2="6" />
-              <line x1="8" x2="8" y1="2" y2="6" />
-              <line x1="3" x2="21" y1="10" y2="10" />
-            </svg>
-          </span>
           <div>
-            <div class="text-[11px] font-semibold text-[#5F708C]">Reunión breve</div>
-            <div class="font-semibold">{contactData.directCalendarText} ↗</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#5F708C]">Reunión breve</div>
+            <div class="font-semibold mt-0.5">{contactData.directCalendarText}</div>
           </div>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
 
-    <!-- Right Column: Frosted Glass Form Card -->
+    <!-- Right Column: Single Frosted Form Surface -->
     <div class="lg:col-span-7 glass-light rounded-3xl p-7 sm:p-10">
       <form id="contact-form" class="space-y-5">
         <div>
