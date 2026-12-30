@@ -21,16 +21,35 @@ import { clientsData } from "../data/clients";
       </div>
     </div>
 
-    <!-- Clean Inline Client Strip (No Heavy Pill Boxes) -->
-    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 py-6 mb-10 border-y border-[#142442]/10">
-      <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C]">
+    <!-- Monochrome Client Logos Marquee -->
+    <div class="py-6 mb-10 border-y border-[#142442]/10 flex items-center gap-6">
+      <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] shrink-0">
         Empresas
       </span>
-      {clientsData.logos.map((name) => (
-        <span class="text-[14.5px] font-bold tracking-tight text-[#142442]/75">
-          {name}
-        </span>
-      ))}
+
+      <div
+        class="marquee-wrapper relative flex-1 overflow-hidden"
+        style="-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);"
+      >
+        <div class="marquee-track items-center gap-12 sm:gap-16 pr-12 sm:pr-16">
+          {[...clientsData.logos, ...clientsData.logos].map((item, i) => (
+            <div
+              class="flex items-center gap-3.5 shrink-0 select-none opacity-85 hover:opacity-100 transition-opacity"
+              aria-hidden={i >= clientsData.logos.length ? "true" : undefined}
+            >
+              <img
+                src={item.logo}
+                alt={i >= clientsData.logos.length ? "" : item.alt}
+                loading="lazy"
+                class="h-10 sm:h-11 w-auto max-w-[60px] object-contain grayscale contrast-125"
+              />
+              <span class="text-[14px] sm:text-[15px] font-bold tracking-tight text-[#142442] whitespace-nowrap">
+                {item.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
 
     <!-- 3 Integrated Editorial Testimonials (Hairline Divided) -->

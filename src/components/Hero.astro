@@ -20,21 +20,16 @@ const firstItem = heroData.showcase[0];
 
   <Header />
 
-  <section class="pt-12 sm:pt-16 max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+  <section class="pt-14 sm:pt-20 max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       
-      <!-- Left Column: Editorial Copy -->
+      <!-- Left Column: Editorial Copy (Sin badge superior) -->
       <div class="lg:col-span-5 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-[11.5px] font-medium text-[#FFF6F0] mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#FFB28A]"></span>
-          <span>{heroData.eyebrow}</span>
-        </div>
-
         <h1 class="text-[34px] sm:text-[44px] xl:text-[50px] font-bold text-white tracking-[-0.03em] leading-[1.09] mb-5">
           {heroData.headline.before}<span class="font-editorial-italic font-normal text-[38px] sm:text-[48px] xl:text-[54px] text-[#FFD9C2]">{heroData.headline.italicHighlight}</span>{heroData.headline.after}
         </h1>
 
-        <p class="text-[15px] sm:text-[16.5px] text-white/90 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+        <p class="text-[15px] sm:text-[16.5px] text-white/92 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
           {heroData.subtitle}
         </p>
 
@@ -53,14 +48,14 @@ const firstItem = heroData.showcase[0];
           </a>
         </div>
 
-        <!-- Integrated 3-Column Strip -->
-        <div class="grid grid-cols-3 gap-4 border-t border-white/20 pt-6 text-left">
+        <!-- Integrated 3-Column Strip (Títulos en celeste sin shadow) -->
+        <div class="grid grid-cols-3 gap-4 border-t border-white/25 pt-6 text-left">
           {heroData.highlights.map((item) => (
             <div>
-              <div class="text-[12.5px] sm:text-[13px] font-bold text-[#FFE1CE] leading-snug mb-0.5">
+              <div class="text-[12.5px] sm:text-[13.5px] font-bold text-[#C8E8FF] leading-snug mb-0.5">
                 {item.label}
               </div>
-              <p class="text-[11.5px] sm:text-[12px] text-white/80 leading-snug">
+              <p class="text-[11.5px] sm:text-[12px] text-white/95 leading-snug">
                 {item.detail}
               </p>
             </div>
@@ -70,9 +65,9 @@ const firstItem = heroData.showcase[0];
 
       <!-- Right Column: Interactive Live Product Stage -->
       <div class="lg:col-span-7 relative">
-        <!-- Interactive Project Tabs -->
+        <!-- Interactive Category Tabs (Estética primero) -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
-          <div class="inline-flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Sistemas en producción">
+          <div class="inline-flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Sectores y sistemas">
             {heroData.showcase.map((item, idx) => (
               <button
                 type="button"
@@ -112,7 +107,7 @@ const firstItem = heroData.showcase[0];
                   src={firstItem.image}
                   alt={firstItem.imageAlt}
                   loading="eager"
-                  class="w-full aspect-[16/10] object-cover object-top transition-opacity duration-300"
+                  class="w-full aspect-[16/9] object-cover object-top transition-opacity duration-300"
                 />
                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/[0.06]" aria-hidden="true"></div>
               </div>
@@ -124,21 +119,18 @@ const firstItem = heroData.showcase[0];
             </div>
           </div>
 
-          <!-- Floating Live Glass Status Pill -->
-          <div class="hidden sm:flex items-center gap-3.5 absolute -bottom-5 left-2 lg:-left-4 bg-white/88 backdrop-blur-xl text-[#142442] rounded-2xl px-4 py-3 shadow-[0_16px_38px_-10px_rgba(16,36,70,0.28)] border border-white max-w-[280px] z-20">
+          <!-- Floating Live Glass Pill: Funcionalidad principal -->
+          <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 left-2 lg:-left-4 bg-white/90 backdrop-blur-xl text-[#142442] rounded-2xl px-4 py-3 shadow-[0_16px_38px_-10px_rgba(16,36,70,0.28)] border border-white max-w-[270px] z-20">
             <span class="relative flex h-2.5 w-2.5 shrink-0">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E85A3C] opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E85A3C]"></span>
             </span>
             <div class="min-w-0">
-              <div id="hero-badge-meta" class="text-[10px] font-bold uppercase tracking-wider text-[#3682EB]">
-                {firstItem.badgeMeta}
+              <div id="hero-badge-title" class="text-[13.5px] font-bold text-[#142442] leading-tight truncate">
+                {firstItem.featureLabel}
               </div>
-              <div id="hero-badge-title" class="text-[13px] font-bold text-[#142442] truncate">
-                {firstItem.badgeTitle}
-              </div>
-              <div id="hero-badge-sub" class="text-[11.5px] text-[#3B4D6B] truncate">
-                {firstItem.badgeSubtitle}
+              <div id="hero-badge-sub" class="text-[11.5px] text-[#3B4D6B] truncate mt-0.5">
+                {firstItem.projectLabel}
               </div>
             </div>
           </div>
@@ -153,7 +145,6 @@ const firstItem = heroData.showcase[0];
   const tabs = document.querySelectorAll(".hero-tab");
   const imgEl = document.getElementById("hero-mockup-img");
   const linkEl = document.getElementById("hero-case-link");
-  const metaEl = document.getElementById("hero-badge-meta");
   const titleEl = document.getElementById("hero-badge-title");
   const subEl = document.getElementById("hero-badge-sub");
 
@@ -186,9 +177,8 @@ const firstItem = heroData.showcase[0];
       }, 120);
     }
     if (linkEl) linkEl.setAttribute("href", `/casos/${item.slug}`);
-    if (metaEl) metaEl.textContent = item.badgeMeta;
-    if (titleEl) titleEl.textContent = item.badgeTitle;
-    if (subEl) subEl.textContent = item.badgeSubtitle;
+    if (titleEl) titleEl.textContent = item.featureLabel;
+    if (subEl) subEl.textContent = item.projectLabel;
   }
 
   tabs.forEach((btn) => {

@@ -5,9 +5,10 @@ interface Props {
   type: "browser" | "mobile";
   domain?: string;
   size?: "card" | "hero";
+  imgId?: string;
 }
 
-const { src, alt, type, size = "card" } = Astro.props;
+const { src, alt, type, size = "card", imgId } = Astro.props;
 const isHero = size === "hero";
 ---
 
@@ -21,10 +22,11 @@ const isHero = size === "hero";
       <!-- Display Screen -->
       <div class="relative overflow-hidden rounded-[8px] sm:rounded-[10px] bg-white ring-1 ring-black/20">
         <img
+          id={imgId}
           src={src}
           alt={alt}
           loading={isHero ? "eager" : "lazy"}
-          class="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+          class="w-full aspect-[16/9] object-cover object-top transition-all duration-500 ease-out group-hover:scale-[1.015]"
         />
         <!-- Subtle top-left glass reflection -->
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/[0.06]" aria-hidden="true"></div>
@@ -39,8 +41,8 @@ const isHero = size === "hero";
   </div>
 ) : (
   <div class={`w-full mx-auto flex justify-center select-none ${isHero ? "py-2" : ""}`}>
-    <!-- Realistic Smartphone Body -->
-    <div class={`relative ${isHero ? "w-[260px] sm:w-[290px]" : "w-[210px] sm:w-[235px]"} aspect-[9/19.2] rounded-[36px] sm:rounded-[40px] bg-[#161922] p-[8px] sm:p-[10px] shadow-[0_28px_55px_-14px_rgba(16,24,40,0.42),0_0_0_1px_rgba(255,255,255,0.18)]`}>
+    <!-- Realistic Smartphone Body (Taller Classic iPhone Proportions + Dynamic Island) -->
+    <div class={`relative ${isHero ? "w-[260px] sm:w-[295px]" : "w-[210px] sm:w-[235px]"} aspect-[9/17.5] rounded-[36px] sm:rounded-[40px] bg-[#161922] p-[8px] sm:p-[10px] shadow-[0_28px_55px_-14px_rgba(16,24,40,0.42),0_0_0_1px_rgba(255,255,255,0.18)]`}>
       <!-- Side Hardware Buttons -->
       <span class="absolute -left-[2.5px] top-[20%] w-[2.5px] h-6 rounded-l-sm bg-[#2D3342]" aria-hidden="true"></span>
       <span class="absolute -left-[2.5px] top-[29%] w-[2.5px] h-10 rounded-l-sm bg-[#2D3342]" aria-hidden="true"></span>
@@ -55,10 +57,11 @@ const isHero = size === "hero";
         </div>
 
         <img
+          id={imgId}
           src={src}
           alt={alt}
           loading={isHero ? "eager" : "lazy"}
-          class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          class="w-full h-full object-cover object-top transition-all duration-500 ease-out group-hover:scale-[1.02]"
         />
 
         <!-- Subtle screen glass sheen -->

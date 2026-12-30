@@ -18,6 +18,7 @@ interface Props {
 
 const { study } = Astro.props;
 const otherCases = caseStudiesData.cases.filter((c) => c.slug !== study.slug);
+const hasGallery = Boolean(study.gallery && study.gallery.length > 1);
 ---
 
 <Layout
@@ -54,27 +55,79 @@ const otherCases = caseStudiesData.cases.filter((c) => c.slug !== study.slug);
           </span>
         </div>
 
-        <h1 class="text-[36px] sm:text-[50px] font-bold text-white tracking-[-0.03em] leading-[1.1] mb-4 drop-shadow-[0_1px_10px_rgba(16,36,70,0.18)]">
+        <h1 class="text-[36px] sm:text-[50px] font-bold text-white tracking-[-0.03em] leading-[1.1] mb-4">
           {study.name}
         </h1>
         <p class="text-[17px] sm:text-[21px] font-medium text-[#FFE6D6] leading-snug mb-5 max-w-3xl">
           {study.subtitle}
         </p>
-        <p class="text-[14.5px] sm:text-[15.5px] text-white/95 leading-relaxed max-w-3xl drop-shadow-[0_1px_6px_rgba(16,36,70,0.16)]">
+        <p class="text-[14.5px] sm:text-[15.5px] text-white/95 leading-relaxed max-w-3xl">
           {study.longDescription}
         </p>
       </section>
     </div>
 
-    <!-- Floating Realistic Hardware Mockup (No Outer Box) -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 -mt-28 sm:-mt-36 mb-16 sm:mb-20 relative z-20">
-      <DeviceMockup
-        src={study.image}
-        alt={study.imageAlt}
-        type={study.mockupType}
-        domain={study.mockupDomain}
-        size="hero"
-      />
+    <!-- Floating Realistic Hardware Mockup + Right Screen Selector -->
+    <section class={`${hasGallery ? "max-w-6xl" : "max-w-4xl"} mx-auto px-4 sm:px-6 -mt-28 sm:-mt-36 mb-14 sm:mb-20 relative z-20`}>
+      {hasGallery && study.gallery ? (
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Realistic Laptop Mockup -->
+          <div class="lg:col-span-8">
+            <DeviceMockup
+              src={study.image}
+              alt={study.imageAlt}
+              type={study.mockupType}
+              domain={study.mockupDomain}
+              size="hero"
+              imgId="case-hero-mockup-img"
+            />
+            <p id="case-gallery-caption" class="text-center text-[12.5px] text-[#5F708C] mt-4">
+              {study.gallery[0].alt}
+            </p>
+          </div>
+
+          <!-- Right: Integrated Screen Selector List -->
+          <div class="lg:col-span-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] mb-3 px-1">
+              Pantallas del proyecto
+            </p>
+            <div class="divide-y divide-[#142442]/10 border-y border-[#142442]/10" role="tablist" aria-label="Pantallas del proyecto">
+              {study.gallery.map((item, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  data-gallery-idx={idx}
+                  class={`case-gallery-btn w-full text-left py-3 px-3.5 flex items-center justify-between gap-3 transition-all cursor-pointer rounded-xl my-0.5 ${
+                    idx === 0
+                      ? "bg-white/80 backdrop-blur-md text-[#E85A3C] font-bold shadow-[0_4px_18px_-8px_rgba(20,36,66,0.16)]"
+                      : "text-[#142442]/80 font-medium hover:bg-white/45 hover:text-[#142442]"
+                  }`}
+                >
+                  <span class="flex items-center gap-3 min-w-0">
+                    <span class={`gallery-num text-[11px] font-bold tracking-wider shrink-0 ${idx === 0 ? "text-[#E85A3C]" : "text-[#5F708C]"}`}>
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span class="text-[13.5px] truncate">{item.label}</span>
+                  </span>
+                  <span class={`gallery-arrow text-[13px] shrink-0 transition-transform ${idx === 0 ? "text-[#E85A3C] translate-x-0" : "text-[#5F708C]/50"}`} aria-hidden="true">
+                    →
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <DeviceMockup
+          src={study.image}
+          alt={study.imageAlt}
+          type={study.mockupType}
+          domain={study.mockupDomain}
+          size="hero"
+          imgId="case-hero-mockup-img"
+        />
+      )}
     </section>
 
     <!-- Integrated Editorial Details (No Card Boxes) -->
@@ -228,3 +281,55 @@ const otherCases = caseStudiesData.cases.filter((c) => c.slug !== study.slug);
   </main>
   <Footer />
 </Layout>
+
+{hasGallery && study.gallery && (
+  <script define:vars={{ gallery: study.gallery }}>
+    const btns = document.querySelectorAll(".case-gallery-btn");
+    const imgEl = document.getElementById("case-hero-mockup-img");
+    const captionEl = document.getElementById("case-gallery-caption");
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-gallery-idx"));
+        const item = gallery[idx];
+        if (!item) return;
+
+        btns.forEach((b, i) => {
+          const active = i === idx;
+          b.setAttribute("aria-selected", String(active));
+          b.classList.toggle("bg-white/80", active);
+          b.classList.toggle("backdrop-blur-md", active);
+          b.classList.toggle("text-[#E85A3C]", active);
+          b.classList.toggle("font-bold", active);
+          b.classList.toggle("shadow-[0_4px_18px_-8px_rgba(20,36,66,0.16)]", active);
+
+          b.classList.toggle("text-[#142442]/80", !active);
+          b.classList.toggle("font-medium", !active);
+          b.classList.toggle("hover:bg-white/45", !active);
+          b.classList.toggle("hover:text-[#142442]", !active);
+
+          const num = b.querySelector(".gallery-num");
+          const arrow = b.querySelector(".gallery-arrow");
+          if (num) {
+            num.classList.toggle("text-[#E85A3C]", active);
+            num.classList.toggle("text-[#5F708C]", !active);
+          }
+          if (arrow) {
+            arrow.classList.toggle("text-[#E85A3C]", active);
+            arrow.classList.toggle("text-[#5F708C]/50", !active);
+          }
+        });
+
+        if (imgEl) {
+          imgEl.style.opacity = "0.55";
+          setTimeout(() => {
+            imgEl.setAttribute("src", item.src);
+            imgEl.setAttribute("alt", item.alt);
+            imgEl.style.opacity = "1";
+          }, 120);
+        }
+        if (captionEl) captionEl.textContent = item.alt;
+      });
+    });
+  </script>
+)}

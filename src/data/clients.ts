@@ -1,3 +1,9 @@
+export interface ClientLogo {
+  name: string;
+  logo: string;
+  alt: string;
+}
+
 export interface ClientReview {
   id: string;
   quote: string;
@@ -15,20 +21,20 @@ export const clientsData = {
   subtitle:
     "Cada proyecto nace de entender el día a día real de quien lo va a usar.",
   logos: [
-    "Pizzería La Isla",
-    "LashesBel",
-    "Espacio Octubre",
-    "InformIA",
-    "Volver a vernos",
-  ],
+    { name: "La Isla", logo: "/logos/la-isla.png", alt: "Logo de La Isla" },
+    { name: "Lashesbel", logo: "/logos/lashesbel.png", alt: "Logo de Lashesbel" },
+    { name: "Espacio Octubre", logo: "/logos/espacio-octubre.png", alt: "Logo de Espacio Octubre" },
+    { name: "Volver a vernos", logo: "/logos/volver-a-vernos.png", alt: "Logo de Volver a vernos" },
+    { name: "Informia", logo: "/logos/informia.png", alt: "Logo de Informia" },
+  ] as ClientLogo[],
   reviews: [
     {
       id: "rev-laisla",
       quote:
         "“Centralizar el menú, las promociones y los pedidos del bot de WhatsApp en el panel de comandas nos ordenó la cocina por completo. Ahora vemos tiempos y ventas al instante.”",
       author: "Equipo La Isla",
-      role: "RestoIT",
-      company: "Pizzería La Isla",
+      role: "Plataforma de pedidos",
+      company: "La Isla",
       initials: "LI",
     },
     {
@@ -37,7 +43,7 @@ export const clientsData = {
         "“Puedo cargar mis horarios, precios y trabajos realizados de forma súper simple, y mis clientas eligen día y horario para pedirme turno directo por WhatsApp.”",
       author: "Belén",
       role: "Fundadora",
-      company: "LashesBel",
+      company: "Lashesbel",
       initials: "LB",
     },
     {

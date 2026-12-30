@@ -123,3 +123,23 @@
   border-color: #FFFFFF;
   transform: translateY(-1.5px);
 }
+
+/* Carrusel infinito de logos de empresas */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}

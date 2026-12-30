@@ -9,13 +9,11 @@ export interface HeroShowcaseItem {
   slug: string;
   image: string;
   imageAlt: string;
-  badgeTitle: string;
-  badgeSubtitle: string;
-  badgeMeta: string;
+  featureLabel: string;
+  projectLabel: string;
 }
 
 export interface HeroData {
-  eyebrow: string;
   headline: {
     before: string;
     italicHighlight: string;
@@ -35,14 +33,13 @@ export interface HeroData {
 }
 
 export const heroData: HeroData = {
-  eyebrow: "Estudio de Software · Buenos Aires",
   headline: {
-    before: "Software que se adapta a tu empresa, ",
+    before: "Soluciones que se adaptan a tu empresa, ",
     italicHighlight: "no al revés",
     after: ".",
   },
   subtitle:
-    "Diseñamos plataformas con IA, sistemas de comandas con bots en WhatsApp y webs autoadministrables listas para operar desde el primer día.",
+    "Desarrollamos plataformas web, aplicaciones e integraciones con automatizaciones e inteligencia artificial para optimizar la eficiencia de tu operación desde el día uno.",
   ctaPrimary: {
     label: "Solicitar propuesta",
     href: "#contacto",
@@ -67,34 +64,40 @@ export const heroData: HeroData = {
   ],
   showcase: [
     {
-      id: "restoit",
-      tabLabel: "RestoIT · La Isla",
-      slug: "restoit-la-isla",
-      image: "/projects/restoit-laisla.jpg",
-      imageAlt: "Panel de comandas RestoIT para Pizzería La Isla",
-      badgeTitle: "Bot WhatsApp · Pedido #5",
-      badgeSubtitle: "En preparación · Pizzería",
-      badgeMeta: "Comanda en vivo",
+      id: "restaurante",
+      tabLabel: "Restaurante",
+      slug: "la-isla",
+      image: "/projects/la-isla/la-isla-pedidos.jpg",
+      imageAlt: "Sistema de pedidos y catálogo digital",
+      featureLabel: "Bot de WhatsApp",
+      projectLabel: "La Isla",
     },
     {
-      id: "informia",
-      tabLabel: "InformIA · Salud",
-      slug: "informia",
-      image: "/projects/informia.png",
-      imageAlt: "Plataforma InformIA de informes psicopedagógicos",
-      badgeTitle: "Baremos calculados",
-      badgeSubtitle: "Informe listo en Word",
-      badgeMeta: "IA Aplicada",
-    },
-    {
-      id: "lashesbel",
-      tabLabel: "LashesBel · Agenda",
+      id: "estetica",
+      tabLabel: "Estética",
       slug: "lashesbel",
       image: "/projects/lashesbel.jpg",
-      imageAlt: "Web profesional LashesBel con turnos por WhatsApp",
-      badgeTitle: "Turno solicitado",
-      badgeSubtitle: "Confirmación directa WhatsApp",
-      badgeMeta: "Web Autoadministrable",
+      imageAlt: "Web profesional con sistema de turnos",
+      featureLabel: "Sistema de turnos",
+      projectLabel: "Lashesbel",
+    },
+    {
+      id: "salud",
+      tabLabel: "Salud",
+      slug: "informia",
+      image: "/projects/informia.png",
+      imageAlt: "Plataforma de informes automáticos",
+      featureLabel: "Informes automáticos",
+      projectLabel: "Informia",
+    },
+    {
+      id: "consultorio",
+      tabLabel: "Consultorio",
+      slug: "espacio-octubre",
+      image: "/projects/espacio-octubre.jpg",
+      imageAlt: "Sitio web institucional de salud",
+      featureLabel: "Contacto institucional",
+      projectLabel: "Espacio Octubre",
     },
   ],
 };
