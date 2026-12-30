@@ -3,12 +3,18 @@ import { heroData } from "../data/hero";
 import Header from "./Header.astro";
 ---
 
-<div class="bg-gradient-to-b from-[#173363]/94 via-[#3D76BD]/86 to-[#EA6F4D]/88 text-white pb-16 sm:pb-24 relative overflow-hidden">
-  <!-- Capas luminosas estilo amanecer/atardecer -->
-  <div class="pointer-events-none absolute -top-24 -left-16 w-[480px] h-[480px] rounded-full bg-[#74BCFF]/32 blur-[120px]" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute top-14 right-[-10%] w-[520px] h-[520px] rounded-full bg-[#FF885B]/34 blur-[120px]" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -bottom-24 left-1/3 w-[520px] h-[340px] rounded-full bg-[#FFB48A]/35 blur-[110px]" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,#000_65%,transparent_100%)]" aria-hidden="true"></div>
+<div class="text-white pb-32 sm:pb-44 relative overflow-hidden">
+  <!-- Capas luminosas estilo amanecer/atardecer con degradado largo y suave -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#173363] via-[#346BB3] to-[#F39678]"
+    style="-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,0.82) 74%, rgba(0,0,0,0.5) 84%, rgba(0,0,0,0.2) 92%, rgba(0,0,0,0.05) 97%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,0.82) 74%, rgba(0,0,0,0.5) 84%, rgba(0,0,0,0.2) 92%, rgba(0,0,0,0.05) 97%, transparent 100%);"
+    aria-hidden="true"
+  >
+    <div class="absolute -top-24 -left-16 w-[480px] h-[480px] rounded-full bg-[#74BCFF]/32 blur-[120px]"></div>
+    <div class="absolute top-14 right-[-10%] w-[520px] h-[520px] rounded-full bg-[#FF885B]/34 blur-[120px]"></div>
+    <div class="absolute -bottom-24 left-1/3 w-[520px] h-[340px] rounded-full bg-[#FFB48A]/35 blur-[110px]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,#000_65%,transparent_100%)]"></div>
+  </div>
 
   <Header />
 

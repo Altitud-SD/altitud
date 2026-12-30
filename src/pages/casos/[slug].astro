@@ -26,9 +26,16 @@ const otherCases = caseStudiesData.cases.filter((c) => c.slug !== study.slug);
 >
   <main class="flex-1">
     <!-- Top Case Hero -->
-    <div class="bg-gradient-to-b from-[#173363]/94 via-[#3D76BD]/86 to-[#EA6F4D]/88 text-white pb-24 sm:pb-32 relative overflow-hidden">
-      <div class="pointer-events-none absolute -top-24 -left-16 w-[440px] h-[440px] rounded-full bg-[#74BCFF]/30 blur-[120px]" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute top-14 right-[-10%] w-[480px] h-[480px] rounded-full bg-[#FF885B]/32 blur-[120px]" aria-hidden="true"></div>
+    <div class="text-white pb-40 sm:pb-52 relative overflow-hidden">
+      <!-- Fondo amanecer/atardecer con degradado largo y suave hacia el fondo claro -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#173363] via-[#346BB3] to-[#F39678]"
+        style="-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0,0,0,0.84) 58%, rgba(0,0,0,0.54) 72%, rgba(0,0,0,0.24) 85%, rgba(0,0,0,0.06) 94%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0,0,0,0.84) 58%, rgba(0,0,0,0.54) 72%, rgba(0,0,0,0.24) 85%, rgba(0,0,0,0.06) 94%, transparent 100%);"
+        aria-hidden="true"
+      >
+        <div class="absolute -top-24 -left-16 w-[440px] h-[440px] rounded-full bg-[#74BCFF]/30 blur-[120px]"></div>
+        <div class="absolute top-14 right-[-10%] w-[480px] h-[480px] rounded-full bg-[#FF885B]/32 blur-[120px]"></div>
+      </div>
 
       <Header />
 
@@ -36,31 +43,31 @@ const otherCases = caseStudiesData.cases.filter((c) => c.slug !== study.slug);
         <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
           <a
             href="/#casos"
-            class="inline-flex items-center gap-2 text-[13px] font-medium text-white/85 hover:text-white transition-colors"
+            class="inline-flex items-center gap-2 text-[13px] font-medium text-white/90 hover:text-white transition-colors"
           >
             <span aria-hidden="true">←</span>
             <span>Volver a casos</span>
           </a>
 
-          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/14 backdrop-blur-md border border-white/28 text-[12px] font-semibold text-[#FFF6F0]">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-[12px] font-semibold text-[#FFF6F0]">
             <span>{study.country}</span>
           </span>
         </div>
 
-        <h1 class="text-[36px] sm:text-[50px] font-bold text-white tracking-[-0.03em] leading-[1.1] mb-4">
+        <h1 class="text-[36px] sm:text-[50px] font-bold text-white tracking-[-0.03em] leading-[1.1] mb-4 drop-shadow-[0_1px_10px_rgba(16,36,70,0.18)]">
           {study.name}
         </h1>
-        <p class="text-[17px] sm:text-[21px] font-medium text-[#FFE1CE] leading-snug mb-5 max-w-3xl">
+        <p class="text-[17px] sm:text-[21px] font-medium text-[#FFE6D6] leading-snug mb-5 max-w-3xl">
           {study.subtitle}
         </p>
-        <p class="text-[14.5px] sm:text-[15.5px] text-white/88 leading-relaxed max-w-3xl">
+        <p class="text-[14.5px] sm:text-[15.5px] text-white/95 leading-relaxed max-w-3xl drop-shadow-[0_1px_6px_rgba(16,36,70,0.16)]">
           {study.longDescription}
         </p>
       </section>
     </div>
 
     <!-- Floating Realistic Hardware Mockup (No Outer Box) -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 -mt-14 sm:-mt-20 mb-16 sm:mb-20 relative z-20">
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 -mt-28 sm:-mt-36 mb-16 sm:mb-20 relative z-20">
       <DeviceMockup
         src={study.image}
         alt={study.imageAlt}
