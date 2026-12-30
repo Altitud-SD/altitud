@@ -1,77 +1,141 @@
 ---
 import { caseStudiesData } from "../data/cases";
+
+const featuredCase = caseStudiesData.cases.find((c) => c.featured);
+const gridCases = caseStudiesData.cases.filter((c) => !c.featured);
 ---
 
-<section id="casos" class="bg-[#D9ECFF]/45 backdrop-blur-xs border-y border-white/65 py-16 sm:py-24 relative">
+<section id="casos" class="bg-gradient-to-br from-[#DCEEFF]/55 via-[#E8F3FF]/45 to-[#FFE9DC]/50 backdrop-blur-xs border-y border-white/75 py-16 sm:py-24 relative">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <!-- Section Header -->
     <div class="max-w-2xl mb-12 sm:mb-14">
-      <div class="inline-block px-3.5 py-1 rounded-full bg-white/70 backdrop-blur-md border border-white/80 text-[#771150] text-[12px] font-semibold mb-4">
+      <div class="inline-block px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/85 text-[#E85A3C] text-[12px] font-semibold mb-4">
         {caseStudiesData.eyebrow}
       </div>
-      <h2 class="text-[30px] sm:text-[40px] font-bold text-[#2B081E] tracking-[-0.03em] leading-[1.15] mb-3.5">
-        {caseStudiesData.titleBefore}<span class="font-editorial-italic font-normal text-[34px] sm:text-[44px] text-[#771150]">{caseStudiesData.titleItalic}</span>
+      <h2 class="text-[30px] sm:text-[40px] font-bold text-[#142442] tracking-[-0.03em] leading-[1.15] mb-3.5">
+        {caseStudiesData.titleBefore}<span class="font-editorial-italic font-normal text-[34px] sm:text-[44px] text-[#E85A3C]">{caseStudiesData.titleItalic}</span>
       </h2>
-      <p class="text-[15px] text-[#4D3344] leading-relaxed">
+      <p class="text-[15px] text-[#3B4D6B] leading-relaxed">
         {caseStudiesData.subtitle}
       </p>
     </div>
 
-    <!-- 2x2 Frosted Glass Case Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {caseStudiesData.cases.map((study, idx) => (
-        <article class="glass-light rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <!-- Top Row: Industry & Client -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span
-                class={`px-3 py-1 rounded-full text-[11px] font-semibold backdrop-blur-xs ${
-                  idx % 2 === 0
-                    ? "bg-[#771150]/10 text-[#771150]"
-                    : "bg-[#5BA4FF]/15 text-[#1D5FD6]"
-                }`}
-              >
-                {study.industry}
-              </span>
-              <span class="text-[12px] font-semibold text-[#4D3344]">
-                {study.client}
-              </span>
-            </div>
-
-            <h3 class="text-[19px] font-bold text-[#2B081E] leading-snug mb-5">
-              {study.title}
-            </h3>
-
-            <!-- Simple Before -> Solution -->
-            <div class="space-y-3 mb-6">
-              <div class="text-[13px] text-[#4D3344] leading-relaxed">
-                <span class="font-semibold text-[#2B081E]">Antes:</span> {study.before}
-              </div>
-              <div class="text-[13px] text-[#4D3344] leading-relaxed">
-                <span class="font-semibold text-[#771150]">Solución:</span> {study.solution}
-              </div>
-            </div>
+    <div class="space-y-6">
+      <!-- Featured Full-Width Case -->
+      {featuredCase && (
+        <article class="glass-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-7 overflow-hidden rounded-2xl border border-white/85 bg-white/65 shadow-xs">
+            <img
+              src={featuredCase.image}
+              alt={featuredCase.imageAlt}
+              loading="lazy"
+              class="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+            />
           </div>
 
-          <!-- Clean Bottom Result -->
-          <div class="pt-4 border-t border-[#771150]/10 flex items-baseline justify-between gap-3">
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
             <div>
-              <span class="text-[22px] font-extrabold text-[#771150] tracking-tight">
-                {study.metricValue}
+              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-[#E85A3C]/12 text-[#D4482B] mb-3">
+                {featuredCase.category}
               </span>
-              <span class="text-[12.5px] text-[#4D3344] ml-1.5">
-                {study.metricLabel}
-              </span>
+              <h3 class="text-[22px] sm:text-[24px] font-bold text-[#142442] leading-tight mb-1">
+                {featuredCase.name}
+              </h3>
+              <p class="text-[13px] font-semibold text-[#3682EB] mb-3">
+                {featuredCase.subtitle}
+              </p>
+              <p class="text-[13.5px] text-[#3B4D6B] leading-relaxed">
+                {featuredCase.description}
+              </p>
             </div>
-            <a
-              href="#contacto"
-              class="text-[12.5px] font-semibold text-[#3D8DF5] hover:underline underline-offset-4 shrink-0"
-            >
-              Consultar →
-            </a>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              {featuredCase.features.map((feat) => (
+                <span class="px-3 py-1 rounded-full bg-white/80 border border-[#D6EBFF] text-[11.5px] font-medium text-[#142442]">
+                  {feat}
+                </span>
+              ))}
+            </div>
+
+            <div class="pt-2">
+              <a
+                href="#contacto"
+                class="text-[13px] font-semibold text-[#E85A3C] hover:text-[#3682EB] transition-colors inline-flex items-center gap-1"
+              >
+                <span>Consultar por un sistema similar</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </article>
-      ))}
+      )}
+
+      <!-- 2x2 Grid of Remaining 4 Projects -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {gridCases.map((study, idx) => (
+          <article class="glass-light rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <!-- Real Project Screenshot -->
+              <div
+                class="overflow-hidden rounded-2xl border border-white/85 mb-5 shadow-2xs"
+                style={study.imageBg ? `background-color: ${study.imageBg};` : "background-color: rgba(255,255,255,0.65);"}
+              >
+                <img
+                  src={study.image}
+                  alt={study.imageAlt}
+                  loading="lazy"
+                  class={`w-full aspect-[16/10] transition-transform duration-500 hover:scale-[1.02] ${
+                    study.imageFit === "contain" ? "object-contain p-2" : "object-cover object-top"
+                  }`}
+                />
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span
+                  class={`px-3 py-1 rounded-full text-[11px] font-semibold ${
+                    idx % 2 === 0
+                      ? "bg-[#4A95F7]/15 text-[#1D5FD6]"
+                      : "bg-[#E85A3C]/12 text-[#D4482B]"
+                  }`}
+                >
+                  {study.category}
+                </span>
+              </div>
+
+              <h3 class="text-[20px] font-bold text-[#142442] leading-snug mb-1">
+                {study.name}
+              </h3>
+              <p class="text-[12.5px] font-semibold text-[#E85A3C] mb-3">
+                {study.subtitle}
+              </p>
+
+              <p class="text-[13.5px] text-[#3B4D6B] leading-relaxed mb-5">
+                {study.description}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                {study.features.map((feat) => (
+                  <span class="px-2.5 py-1 rounded-full bg-white/80 border border-[#D6EBFF] text-[11px] font-medium text-[#142442]">
+                    {feat}
+                  </span>
+                ))}
+              </div>
+
+              <div class="pt-3.5 border-t border-[#142442]/10 flex items-center justify-between">
+                <a
+                  href="#contacto"
+                  class="text-[12.5px] font-semibold text-[#3682EB] hover:text-[#E85A3C] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>Quiero algo similar</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>

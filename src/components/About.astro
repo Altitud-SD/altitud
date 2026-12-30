@@ -2,23 +2,23 @@
 import { aboutData } from "../data/about";
 ---
 
-<section id="nosotros" class="bg-gradient-to-br from-[#771150]/92 via-[#771150]/86 to-[#3B4B85]/88 text-white py-16 sm:py-24 relative overflow-hidden">
-  <!-- Orbes luminosos visibles detrás de las tarjetas translúcidas -->
-  <div class="pointer-events-none absolute -top-20 right-[10%] w-[420px] h-[420px] rounded-full bg-[#5BA4FF]/30 blur-[110px]" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -bottom-24 left-[5%] w-[380px] h-[380px] rounded-full bg-[#96CEFF]/22 blur-[110px]" aria-hidden="true"></div>
+<section id="nosotros" class="bg-gradient-to-tr from-[#183566]/94 via-[#3D76BD]/86 to-[#EA6F4D]/88 text-white py-16 sm:py-24 relative overflow-hidden">
+  <!-- Orbes luminosos estilo amanecer/atardecer detrás del vidrio -->
+  <div class="pointer-events-none absolute -top-20 right-[8%] w-[440px] h-[440px] rounded-full bg-[#FF885B]/34 blur-[115px]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-[6%] w-[420px] h-[420px] rounded-full bg-[#74BCFF]/28 blur-[115px]" aria-hidden="true"></div>
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start relative z-10">
     
     <!-- Left Column: Story -->
     <div class="lg:col-span-5">
-      <div class="inline-block px-3.5 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-[#EAF4FF] text-[12px] font-semibold mb-4">
+      <div class="inline-block px-3.5 py-1 rounded-full bg-white/14 backdrop-blur-md border border-white/28 text-[#FFF6F0] text-[12px] font-semibold mb-4">
         {aboutData.eyebrow}
       </div>
       <h2 class="text-[30px] sm:text-[38px] font-bold text-white tracking-[-0.03em] leading-[1.15] mb-5">
-        {aboutData.titleBefore}<span class="font-editorial-italic font-normal text-[34px] sm:text-[42px] text-[#96CEFF]">{aboutData.titleItalic}</span>{aboutData.titleAfter}
+        {aboutData.titleBefore}<span class="font-editorial-italic font-normal text-[34px] sm:text-[42px] text-[#FFD9C2]">{aboutData.titleItalic}</span>{aboutData.titleAfter}
       </h2>
 
-      <div class="space-y-4 text-[14.5px] text-white/85 leading-relaxed">
+      <div class="space-y-4 text-[14.5px] text-white/88 leading-relaxed">
         {aboutData.paragraphs.map((p) => (
           <p>{p}</p>
         ))}
@@ -28,15 +28,15 @@ import { aboutData } from "../data/about";
     <!-- Right Column: 3 Frosted Transparent Pillars -->
     <div class="lg:col-span-7 space-y-4">
       {aboutData.pillars.map((pillar) => (
-        <div class="glass-plum rounded-3xl p-6 sm:p-7 text-white flex items-start gap-5">
-          <span class="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 text-[#96CEFF] text-[13px] font-bold flex items-center justify-center shrink-0">
+        <div class="glass-horizon rounded-3xl p-6 sm:p-7 text-white flex items-start gap-5">
+          <span class="w-10 h-10 rounded-2xl bg-white/15 border border-white/28 text-[#FFE1CE] text-[13px] font-bold flex items-center justify-center shrink-0">
             {pillar.number}
           </span>
           <div>
             <h3 class="text-[17px] font-bold text-white mb-1.5">
               {pillar.title}
             </h3>
-            <p class="text-[13.5px] text-white/82 leading-relaxed">
+            <p class="text-[13.5px] text-white/85 leading-relaxed">
               {pillar.description}
             </p>
           </div>

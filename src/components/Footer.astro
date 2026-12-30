@@ -3,12 +3,15 @@ import { siteConfig } from "../data/site";
 import BrandName from "./ui/BrandName.astro";
 ---
 
-<footer class="mt-auto bg-[#520A37]/92 backdrop-blur-xl border-t border-white/15 text-white pt-14 pb-10">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+<footer class="mt-auto bg-gradient-to-r from-[#102446]/95 via-[#183566]/92 to-[#253D6E]/95 backdrop-blur-xl border-t border-white/20 text-white pt-14 pb-10 relative overflow-hidden">
+  <!-- Sutil resplandor cálido de atardecer en el borde -->
+  <div class="pointer-events-none absolute -bottom-16 right-[15%] w-[320px] h-[180px] rounded-full bg-[#FF7F5C]/25 blur-[90px]" aria-hidden="true"></div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/15">
-      <!-- Brand Wordmark Only (sin logo, con L en cursiva) -->
+      <!-- Brand Wordmark Only (sin logo, con L en cursiva, en coral) -->
       <div>
-        <a href="#" class="inline-block text-[22px] text-[#96CEFF] mb-1.5 focus:outline-none">
+        <a href="#" class="inline-block text-[22px] text-[#F06449] mb-1.5 focus:outline-none">
           <BrandName />
         </a>
         <p class="text-[13px] text-white/80">
@@ -19,14 +22,14 @@ import BrandName from "./ui/BrandName.astro";
       <!-- Links -->
       <nav class="flex flex-wrap items-center gap-5 sm:gap-7 text-[13px] text-white/90">
         {siteConfig.navigation.map((item) => (
-          <a href={item.href} class="hover:text-[#96CEFF] transition-colors">
+          <a href={item.href} class="hover:text-[#FFB28A] transition-colors">
             {item.label}
           </a>
         ))}
-        <a href="#contacto" class="hover:text-[#96CEFF] transition-colors">
+        <a href="#contacto" class="hover:text-[#FFB28A] transition-colors">
           Contacto
         </a>
-        <a href={`mailto:${siteConfig.contact.email}`} class="text-[#96CEFF] font-semibold hover:underline">
+        <a href={`mailto:${siteConfig.contact.email}`} class="text-[#FFB28A] font-semibold hover:underline">
           {siteConfig.contact.email}
         </a>
       </nav>

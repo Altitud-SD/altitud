@@ -4,59 +4,51 @@ export interface ServiceItem {
   title: string;
   description: string;
   points: string[];
-  accentBg: string;
-  accentText: string;
 }
 
 export const servicesData = {
   eyebrow: "Servicios",
   titleBefore: "Soluciones claras para ",
   titleItalic: "ordenar",
-  titleAfter: " tu operación",
+  titleAfter: " tu negocio",
   subtitle:
-    "Desarrollamos herramientas puntuales que resuelven cuellos de botella reales, sin módulos innecesarios.",
+    "Desde webs profesionales con turnos por WhatsApp hasta plataformas con IA y sistemas de gestión completos.",
   services: [
     {
-      id: "plataformas",
+      id: "webs-profesionales",
       icon: "layout",
-      title: "Sistemas de Gestión a Medida",
+      title: "Webs Profesionales & Turnos",
       description:
-        "Plataformas web para centralizar ventas, stock, clientes, obras o facturación en un solo lugar, reemplazando planillas sueltas.",
+        "Sitios claros y autoadministrables para estudios, consultorios, comercios y eventos, listos para recibir consultas y reservas.",
       points: [
-        "Información en tiempo real y sin duplicados",
-        "Permisos y roles claros por área o usuario",
-        "Interfaz simple que tu equipo adopta rápido",
+        "Carga simple de horarios, precios y reseñas",
+        "Solicitud de turnos o confirmaciones por WhatsApp",
+        "Diseño cuidado y adaptable a cualquier celular",
       ],
-      accentBg: "#EAF4FF",
-      accentText: "#4B89FF",
     },
     {
-      id: "apps",
+      id: "plataformas-ia",
       icon: "smartphone",
-      title: "Aplicaciones Web & Móviles",
+      title: "Plataformas a Medida & IA",
       description:
-        "Apps rápidas para celulares y tablets pensadas para vendedores en calle, choferes, técnicos o portales de autogestión para clientes.",
+        "Sistemas web creados específicamente para tu flujo de trabajo, automatizando cálculos, documentos y tareas repetitivas.",
       points: [
-        "Funciona en Android, iPhone y navegador",
-        "Modo offline para depósitos o zonas sin señal",
-        "Carga ágil, firmas digitales y notificaciones",
+        "Análisis con IA adaptado a tus propios modelos",
+        "Cálculos automáticos y exportación directa a Word",
+        "Paneles simples para usar desde cualquier dispositivo",
       ],
-      accentBg: "#EEF2FF",
-      accentText: "#6366F1",
     },
     {
-      id: "automatizacion",
+      id: "gestion-bots",
       icon: "zap",
-      title: "Automatización & Integraciones",
+      title: "Gestión Comercial & Bots WhatsApp",
       description:
-        "Conectamos tus herramientas actuales (ARCA/AFIP, WhatsApp, Mercado Pago, bancos o ERP) para que los datos viajen solos.",
+        "Centralizá pedidos, catálogo, productos y métricas de rendimiento con atención automática en WhatsApp.",
       points: [
-        "Eliminás horas semanales de carga manual",
-        "Confirmaciones y avisos automáticos por WhatsApp",
-        "Reportes y alertas sin depender de nadie",
+        "Chatbot de WhatsApp conectado a tu catálogo",
+        "Panel de comandas, pedidos y caja en tiempo real",
+        "Estadísticas claras de ventas, tiempos y demanda",
       ],
-      accentBg: "#E6F7F4",
-      accentText: "#0D9488",
     },
   ] as ServiceItem[],
 };

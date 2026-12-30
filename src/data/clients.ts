@@ -4,58 +4,50 @@ export interface ClientReview {
   author: string;
   role: string;
   company: string;
-  project: string;
   initials: string;
-  color: string;
 }
 
 export const clientsData = {
   eyebrow: "Clientes & Reseñas",
-  titleBefore: "Lo que dicen los equipos que ",
-  titleItalic: "trabajan",
-  titleAfter: " con nosotros",
+  titleBefore: "Equipos y profesionales que ",
+  titleItalic: "confían",
+  titleAfter: " en nuestro trabajo",
   subtitle:
-    "Construimos relaciones de largo plazo basadas en entregas claras y soporte cercano.",
+    "Cada proyecto nace de entender el día a día real de quien lo va a usar.",
   logos: [
-    "Expreso Austral",
-    "Centro San Martín",
-    "Distribuidora del Plata",
-    "Estudio Vega",
-    "AgroNorte",
+    "Pizzería La Isla",
+    "LashesBel",
+    "Espacio Octubre",
+    "InformIA",
+    "Volver a vernos",
   ],
   reviews: [
     {
-      id: "rev-1",
+      id: "rev-laisla",
       quote:
-        "“Antes cerrábamos las planillas de reparto a las nueve de la noche. Desde que implementamos la app y el panel de Altitud, todo el equipo termina a horario y sin errores de entrega.”",
-      author: "Martín Ríos",
-      role: "Gerente de Operaciones",
-      company: "Expreso Austral",
-      project: "Sistema de Logística",
-      initials: "MR",
-      color: "#4B89FF",
+        "“Centralizar el menú, las promociones y los pedidos del bot de WhatsApp en el panel de comandas nos ordenó la cocina por completo. Ahora vemos tiempos y ventas al instante.”",
+      author: "Equipo La Isla",
+      role: "RestoIT",
+      company: "Pizzería La Isla",
+      initials: "LI",
     },
     {
-      id: "rev-2",
+      id: "rev-lashesbel",
       quote:
-        "“Lo que más valoramos fue hablar directo con quienes programaban el sistema. Entendieron cómo funcionaba nuestra clínica en dos charlas y en un mes ya teníamos el turnero activo.”",
-      author: "Dra. Carolina Gómez",
-      role: "Directora Médica",
-      company: "Centro San Martín",
-      project: "Turnero & Portal Web",
-      initials: "CG",
-      color: "#D9468F",
+        "“Puedo cargar mis horarios, precios y trabajos realizados de forma súper simple, y mis clientas eligen día y horario para pedirme turno directo por WhatsApp.”",
+      author: "Belén",
+      role: "Fundadora",
+      company: "LashesBel",
+      initials: "LB",
     },
     {
-      id: "rev-3",
+      id: "rev-octubre",
       quote:
-        "“Probamos sistemas enlatados que nos obligaban a cambiar nuestra forma de vender. Con Altitud tuvimos una app simple para nuestros vendedores en la calle, con soporte real cuando hace falta.”",
-      author: "Lucas Pereyra",
-      role: "Socio Gerente",
-      company: "Distribuidora del Plata",
-      project: "App Offline & Stock",
-      initials: "LP",
-      color: "#0D9488",
+        "“Necesitábamos una web cálida y clara donde los pacientes encuentren nuestras disciplinas, sepan cómo trabajamos y puedan contactar directo con cada profesional.”",
+      author: "Equipo Espacio Octubre",
+      role: "Salud Mental Integral",
+      company: "Bernal",
+      initials: "EO",
     },
   ] as ClientReview[],
 };

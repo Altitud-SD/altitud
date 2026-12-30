@@ -8,29 +8,29 @@ import { siteConfig } from "../data/site";
     
     <!-- Left Column: Direct Info -->
     <div class="lg:col-span-5">
-      <div class="inline-block px-3.5 py-1 rounded-full bg-white/70 backdrop-blur-md border border-white/80 text-[#771150] text-[12px] font-semibold mb-4">
+      <div class="inline-block px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/85 text-[#E85A3C] text-[12px] font-semibold mb-4">
         {contactData.eyebrow}
       </div>
-      <h2 class="text-[30px] sm:text-[38px] font-bold text-[#2B081E] tracking-[-0.03em] leading-[1.15] mb-4">
-        {contactData.titleBefore}<span class="font-editorial-italic font-normal text-[34px] sm:text-[42px] text-[#771150]">{contactData.titleItalic}</span>
+      <h2 class="text-[30px] sm:text-[38px] font-bold text-[#142442] tracking-[-0.03em] leading-[1.15] mb-4">
+        {contactData.titleBefore}<span class="font-editorial-italic font-normal text-[34px] sm:text-[42px] text-[#E85A3C]">{contactData.titleItalic}</span>
       </h2>
-      <p class="text-[14.5px] text-[#4D3344] leading-relaxed mb-8">
+      <p class="text-[14.5px] text-[#3B4D6B] leading-relaxed mb-8">
         {contactData.subtitle}
       </p>
 
       <div class="space-y-3.5 text-[13.5px]">
         <a
           href={`mailto:${siteConfig.contact.email}`}
-          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#2B081E]"
+          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#142442]"
         >
-          <span class="w-9 h-9 rounded-xl bg-[#EAF4FF]/90 text-[#3D8DF5] flex items-center justify-center shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-[#EAF4FF]/90 text-[#3682EB] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect width="20" height="16" x="2" y="4" rx="2" />
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
           </span>
           <div>
-            <div class="text-[11px] font-semibold text-[#6E5666]">Email directo</div>
+            <div class="text-[11px] font-semibold text-[#5F708C]">Email directo</div>
             <div class="font-semibold">{siteConfig.contact.email}</div>
           </div>
         </a>
@@ -39,15 +39,15 @@ import { siteConfig } from "../data/site";
           href={contactData.directWhatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#2B081E]"
+          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#142442]"
         >
-          <span class="w-9 h-9 rounded-xl bg-[#F9EFF5]/90 text-[#771150] flex items-center justify-center shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-[#FFF0E8]/90 text-[#E85A3C] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
           </span>
           <div>
-            <div class="text-[11px] font-semibold text-[#6E5666]">WhatsApp</div>
+            <div class="text-[11px] font-semibold text-[#5F708C]">WhatsApp</div>
             <div class="font-semibold">{contactData.directWhatsappText} →</div>
           </div>
         </a>
@@ -56,9 +56,9 @@ import { siteConfig } from "../data/site";
           href={contactData.directCalendarUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#2B081E]"
+          class="glass-light flex items-center gap-3 p-3.5 rounded-2xl text-[#142442]"
         >
-          <span class="w-9 h-9 rounded-xl bg-[#EAF4FF]/90 text-[#3D8DF5] flex items-center justify-center shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-[#EAF4FF]/90 text-[#3682EB] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
               <line x1="16" x2="16" y1="2" y2="6" />
@@ -67,7 +67,7 @@ import { siteConfig } from "../data/site";
             </svg>
           </span>
           <div>
-            <div class="text-[11px] font-semibold text-[#6E5666]">Reunión breve</div>
+            <div class="text-[11px] font-semibold text-[#5F708C]">Reunión breve</div>
             <div class="font-semibold">{contactData.directCalendarText} ↗</div>
           </div>
         </a>
@@ -78,7 +78,7 @@ import { siteConfig } from "../data/site";
     <div class="lg:col-span-7 glass-light rounded-3xl p-7 sm:p-10">
       <form id="contact-form" class="space-y-5">
         <div>
-          <label class="block text-[11.5px] font-bold uppercase tracking-wider text-[#2B081E]/75 mb-2.5">
+          <label class="block text-[11.5px] font-bold uppercase tracking-wider text-[#142442]/75 mb-2.5">
             ¿Qué tipo de proyecto buscás?
           </label>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -87,8 +87,8 @@ import { siteConfig } from "../data/site";
                 type="button"
                 class={`need-pill px-3 py-2 rounded-full text-[12px] font-semibold text-center transition-all border cursor-pointer ${
                   idx === 0
-                    ? "active-need bg-[#771150] border-[#771150] text-white"
-                    : "border-white/80 bg-white/70 text-[#4D3344] hover:border-[#771150]/60"
+                    ? "active-need bg-[#E85A3C] border-[#E85A3C] text-white"
+                    : "border-white/85 bg-white/75 text-[#3B4D6B] hover:border-[#E85A3C]/60"
                 }`}
                 data-need={opt}
               >
@@ -101,57 +101,57 @@ import { siteConfig } from "../data/site";
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="name" class="block text-[12px] font-semibold text-[#2B081E] mb-1.5">Nombre y apellido *</label>
+            <label for="name" class="block text-[12px] font-semibold text-[#142442] mb-1.5">Nombre y apellido *</label>
             <input
               type="text"
               id="name"
               name="name"
               required
               placeholder="Ej. Martín Gómez"
-              class="w-full px-4 py-2.5 rounded-2xl bg-white/75 backdrop-blur-xs border border-white/90 text-[#2B081E] placeholder-slate-400 text-[13.5px] focus:bg-white focus:outline-none focus:border-[#771150] focus:ring-2 focus:ring-[#771150]/15 transition-all"
+              class="w-full px-4 py-2.5 rounded-2xl bg-white/78 backdrop-blur-xs border border-white/90 text-[#142442] placeholder-slate-400 text-[13.5px] focus:bg-white focus:outline-none focus:border-[#4A95F7] focus:ring-2 focus:ring-[#4A95F7]/20 transition-all"
             />
           </div>
           <div>
-            <label for="contact-info" class="block text-[12px] font-semibold text-[#2B081E] mb-1.5">Email o WhatsApp *</label>
+            <label for="contact-info" class="block text-[12px] font-semibold text-[#142442] mb-1.5">Email o WhatsApp *</label>
             <input
               type="text"
               id="contact-info"
               name="contact_info"
               required
               placeholder="martin@empresa.com"
-              class="w-full px-4 py-2.5 rounded-2xl bg-white/75 backdrop-blur-xs border border-white/90 text-[#2B081E] placeholder-slate-400 text-[13.5px] focus:bg-white focus:outline-none focus:border-[#771150] focus:ring-2 focus:ring-[#771150]/15 transition-all"
+              class="w-full px-4 py-2.5 rounded-2xl bg-white/78 backdrop-blur-xs border border-white/90 text-[#142442] placeholder-slate-400 text-[13.5px] focus:bg-white focus:outline-none focus:border-[#4A95F7] focus:ring-2 focus:ring-[#4A95F7]/20 transition-all"
             />
           </div>
         </div>
 
         <div>
-          <label for="message" class="block text-[12px] font-semibold text-[#2B081E] mb-1.5">Contanos brevemente qué necesitás *</label>
+          <label for="message" class="block text-[12px] font-semibold text-[#142442] mb-1.5">Contanos brevemente qué necesitás *</label>
           <textarea
             id="message"
             name="message"
             rows="4"
             required
             placeholder="Ej. Hoy manejamos pedidos y stock en planillas y queremos ordenarlo..."
-            class="w-full px-4 py-2.5 rounded-2xl bg-white/75 backdrop-blur-xs border border-white/90 text-[#2B081E] placeholder-slate-400 text-[13.5px] focus:bg-white focus:outline-none focus:border-[#771150] focus:ring-2 focus:ring-[#771150]/15 transition-all resize-none"
+            class="w-full px-4 py-2.5 rounded-2xl bg-white/78 backdrop-blur-xs border border-white/90 text-[#142442] placeholder-slate-400 text-[13.5px] focus:bg-white focus:outline-none focus:border-[#4A95F7] focus:ring-2 focus:ring-[#4A95F7]/20 transition-all resize-none"
           ></textarea>
         </div>
 
         <button
           type="submit"
-          class="btn-pill-plum w-full py-3.5 text-[14px] font-semibold cursor-pointer inline-flex items-center justify-center gap-2"
+          class="btn-pill-coral w-full py-3.5 text-[14px] font-semibold cursor-pointer inline-flex items-center justify-center gap-2"
         >
           <span>Enviar consulta</span>
           <span aria-hidden="true">→</span>
         </button>
 
-        <div id="contact-success" class="hidden rounded-2xl bg-white/85 border border-[#96CEFF] p-4 text-center text-[13px] font-medium text-[#771150]">
+        <div id="contact-success" class="hidden rounded-2xl bg-white/85 border border-[#FFB28A] p-4 text-center text-[13px] font-medium text-[#142442]">
           ¡Recibimos tu consulta! Te respondemos en menos de 24 horas hábiles.
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-[12px] text-[#4D3344]">
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-[12px] text-[#3B4D6B]">
           {contactData.trustNotes.map((note) => (
             <span class="inline-flex items-center gap-1.5">
-              <span class="text-[#3D8DF5] font-bold">✓</span>
+              <span class="text-[#E85A3C] font-bold">✓</span>
               <span>{note}</span>
             </span>
           ))}
@@ -171,11 +171,11 @@ import { siteConfig } from "../data/site";
   pills.forEach((pill) => {
     pill.addEventListener("click", () => {
       pills.forEach((p) => {
-        p.classList.remove("active-need", "bg-[#771150]", "border-[#771150]", "text-white");
-        p.classList.add("border-white/80", "bg-white/70", "text-[#4D3344]");
+        p.classList.remove("active-need", "bg-[#E85A3C]", "border-[#E85A3C]", "text-white");
+        p.classList.add("border-white/85", "bg-white/75", "text-[#3B4D6B]");
       });
-      pill.classList.add("active-need", "bg-[#771150]", "border-[#771150]", "text-white");
-      pill.classList.remove("border-white/80", "bg-white/70", "text-[#4D3344]");
+      pill.classList.add("active-need", "bg-[#E85A3C]", "border-[#E85A3C]", "text-white");
+      pill.classList.remove("border-white/85", "bg-white/75", "text-[#3B4D6B]");
       const val = pill.getAttribute("data-need");
       if (val && hiddenInput) hiddenInput.value = val;
     });
