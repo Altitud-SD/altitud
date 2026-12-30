@@ -1,9 +1,11 @@
 ---
 import { heroData } from "../data/hero";
 import Header from "./Header.astro";
+
+const firstItem = heroData.showcase[0];
 ---
 
-<div class="text-white pb-32 sm:pb-44 relative overflow-hidden">
+<div class="text-white pb-28 sm:pb-36 relative overflow-hidden">
   <!-- Capas luminosas estilo amanecer/atardecer con degradado largo y suave -->
   <div
     class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#173363] via-[#346BB3] to-[#F39678]"
@@ -18,51 +20,187 @@ import Header from "./Header.astro";
 
   <Header />
 
-  <section class="pt-14 sm:pt-20 max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-    <!-- Minimal Eyebrow -->
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-[12px] font-medium text-[#FFF6F0] mb-7">
-      <span class="w-1.5 h-1.5 rounded-full bg-[#FFB28A]"></span>
-      <span>{heroData.eyebrow}</span>
-    </div>
-
-    <!-- Clean Editorial Headline -->
-    <h1 class="text-[36px] sm:text-[50px] lg:text-[56px] font-bold text-white tracking-[-0.03em] leading-[1.12] mb-6">
-      {heroData.headline.before}<span class="italic text-[#FFD9C2]">{heroData.headline.italicBlue}</span>{heroData.headline.after}
-    </h1>
-
-    <!-- Subtitle -->
-    <p class="text-[15.5px] sm:text-[17.5px] text-white/90 max-w-2xl mx-auto leading-relaxed mb-9">
-      {heroData.subtitle}
-    </p>
-
-    <!-- Pill CTAs -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-16 sm:mb-20">
-      <a
-        href={heroData.ctaPrimary.href}
-        class="btn-pill-coral px-7 py-3.5 text-[14px] font-semibold w-full sm:w-auto text-center"
-      >
-        {heroData.ctaPrimary.label}
-      </a>
-      <a
-        href={heroData.ctaSecondary.href}
-        class="btn-pill-outline-light px-7 py-3.5 text-[14px] font-semibold w-full sm:w-auto text-center"
-      >
-        {heroData.ctaSecondary.label}
-      </a>
-    </div>
-
-    <!-- Integrated Hairline-Divided Highlights (No Boxes) -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/20 border-t border-white/20 pt-8 text-left">
-      {heroData.highlights.map((item, idx) => (
-        <div class={`py-4 sm:py-1 ${idx === 0 ? "sm:pr-7" : idx === 1 ? "sm:px-7" : "sm:pl-7"}`}>
-          <div class="text-[14.5px] font-bold text-[#FFE1CE] mb-1">
-            {item.label}
-          </div>
-          <p class="text-[13px] text-white/85 leading-snug">
-            {item.detail}
-          </p>
+  <section class="pt-12 sm:pt-16 max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Left Column: Editorial Copy -->
+      <div class="lg:col-span-5 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-[11.5px] font-medium text-[#FFF6F0] mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FFB28A]"></span>
+          <span>{heroData.eyebrow}</span>
         </div>
-      ))}
+
+        <h1 class="text-[34px] sm:text-[44px] xl:text-[50px] font-bold text-white tracking-[-0.03em] leading-[1.09] mb-5">
+          {heroData.headline.before}<span class="font-editorial-italic font-normal text-[38px] sm:text-[48px] xl:text-[54px] text-[#FFD9C2]">{heroData.headline.italicHighlight}</span>{heroData.headline.after}
+        </h1>
+
+        <p class="text-[15px] sm:text-[16.5px] text-white/90 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+          {heroData.subtitle}
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 mb-10">
+          <a
+            href={heroData.ctaPrimary.href}
+            class="btn-pill-coral px-7 py-3 text-[13.5px] font-semibold w-full sm:w-auto text-center"
+          >
+            {heroData.ctaPrimary.label}
+          </a>
+          <a
+            href={heroData.ctaSecondary.href}
+            class="btn-pill-outline-light px-7 py-3 text-[13.5px] font-semibold w-full sm:w-auto text-center"
+          >
+            {heroData.ctaSecondary.label}
+          </a>
+        </div>
+
+        <!-- Integrated 3-Column Strip -->
+        <div class="grid grid-cols-3 gap-4 border-t border-white/20 pt-6 text-left">
+          {heroData.highlights.map((item) => (
+            <div>
+              <div class="text-[12.5px] sm:text-[13px] font-bold text-[#FFE1CE] leading-snug mb-0.5">
+                {item.label}
+              </div>
+              <p class="text-[11.5px] sm:text-[12px] text-white/80 leading-snug">
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Live Product Stage -->
+      <div class="lg:col-span-7 relative">
+        <!-- Interactive Project Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+          <div class="inline-flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Sistemas en producción">
+            {heroData.showcase.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-hero-idx={idx}
+                class={`hero-tab px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer border ${
+                  idx === 0
+                    ? "bg-white text-[#142442] border-white shadow-sm"
+                    : "bg-white/12 text-white/90 border-white/25 hover:bg-white/20"
+                }`}
+              >
+                {item.tabLabel}
+              </button>
+            ))}
+          </div>
+
+          <a
+            id="hero-case-link"
+            href={`/casos/${firstItem.slug}`}
+            class="text-[12px] font-semibold text-[#FFE1CE] hover:text-white transition-colors inline-flex items-center gap-1"
+          >
+            <span>Ver caso</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Realistic Laptop Hardware Stage -->
+        <div class="relative">
+          <div class="w-full mx-auto select-none">
+            <!-- Laptop Display Lid -->
+            <div class="relative mx-auto w-[94%] rounded-t-[18px] sm:rounded-t-[22px] bg-[#161922] p-[8px] sm:p-[11px] pb-[10px] sm:pb-[13px] shadow-[0_28px_60px_-15px_rgba(16,24,40,0.45)] ring-1 ring-white/20">
+              <div class="mx-auto mb-1.5 w-1.5 h-1.5 rounded-full bg-[#2E3446] ring-1 ring-white/10" aria-hidden="true"></div>
+              <div class="relative overflow-hidden rounded-[8px] sm:rounded-[10px] bg-white ring-1 ring-black/20">
+                <img
+                  id="hero-mockup-img"
+                  src={firstItem.image}
+                  alt={firstItem.imageAlt}
+                  loading="eager"
+                  class="w-full aspect-[16/10] object-cover object-top transition-opacity duration-300"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-white/[0.06]" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Laptop Aluminum Deck -->
+            <div class="relative mx-auto w-full h-[12px] sm:h-[15px] rounded-b-[14px] rounded-t-[2px] bg-gradient-to-b from-[#E5E9F0] via-[#CBD3DF] to-[#9AA5B6] shadow-[0_18px_32px_-12px_rgba(16,24,40,0.45)] border-t border-white/80">
+              <div class="mx-auto w-[16%] h-[4px] sm:h-[5px] rounded-b-md bg-gradient-to-b from-[#94A3B8] to-[#B6C0CE]" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Floating Live Glass Status Pill -->
+          <div class="hidden sm:flex items-center gap-3.5 absolute -bottom-5 left-2 lg:-left-4 bg-white/88 backdrop-blur-xl text-[#142442] rounded-2xl px-4 py-3 shadow-[0_16px_38px_-10px_rgba(16,36,70,0.28)] border border-white max-w-[280px] z-20">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E85A3C] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E85A3C]"></span>
+            </span>
+            <div class="min-w-0">
+              <div id="hero-badge-meta" class="text-[10px] font-bold uppercase tracking-wider text-[#3682EB]">
+                {firstItem.badgeMeta}
+              </div>
+              <div id="hero-badge-title" class="text-[13px] font-bold text-[#142442] truncate">
+                {firstItem.badgeTitle}
+              </div>
+              <div id="hero-badge-sub" class="text-[11.5px] text-[#3B4D6B] truncate">
+                {firstItem.badgeSubtitle}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 </div>
+
+<script define:vars={{ showcase: heroData.showcase }}>
+  const tabs = document.querySelectorAll(".hero-tab");
+  const imgEl = document.getElementById("hero-mockup-img");
+  const linkEl = document.getElementById("hero-case-link");
+  const metaEl = document.getElementById("hero-badge-meta");
+  const titleEl = document.getElementById("hero-badge-title");
+  const subEl = document.getElementById("hero-badge-sub");
+
+  let activeIdx = 0;
+  let userInteracted = false;
+
+  function selectShowcase(idx) {
+    const item = showcase[idx];
+    if (!item) return;
+    activeIdx = idx;
+
+    tabs.forEach((btn, i) => {
+      const active = i === idx;
+      btn.setAttribute("aria-selected", String(active));
+      btn.classList.toggle("bg-white", active);
+      btn.classList.toggle("text-[#142442]", active);
+      btn.classList.toggle("border-white", active);
+      btn.classList.toggle("shadow-sm", active);
+      btn.classList.toggle("bg-white/12", !active);
+      btn.classList.toggle("text-white/90", !active);
+      btn.classList.toggle("border-white/25", !active);
+    });
+
+    if (imgEl) {
+      imgEl.style.opacity = "0.6";
+      setTimeout(() => {
+        imgEl.setAttribute("src", item.image);
+        imgEl.setAttribute("alt", item.imageAlt);
+        imgEl.style.opacity = "1";
+      }, 120);
+    }
+    if (linkEl) linkEl.setAttribute("href", `/casos/${item.slug}`);
+    if (metaEl) metaEl.textContent = item.badgeMeta;
+    if (titleEl) titleEl.textContent = item.badgeTitle;
+    if (subEl) subEl.textContent = item.badgeSubtitle;
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      userInteracted = true;
+      const idx = Number(btn.getAttribute("data-hero-idx"));
+      selectShowcase(idx);
+    });
+  });
+
+  setInterval(() => {
+    if (userInteracted) return;
+    selectShowcase((activeIdx + 1) % showcase.length);
+  }, 4500);
+</script>

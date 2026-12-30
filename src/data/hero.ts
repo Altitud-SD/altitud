@@ -3,11 +3,22 @@ export interface HeroHighlight {
   detail: string;
 }
 
+export interface HeroShowcaseItem {
+  id: string;
+  tabLabel: string;
+  slug: string;
+  image: string;
+  imageAlt: string;
+  badgeTitle: string;
+  badgeSubtitle: string;
+  badgeMeta: string;
+}
+
 export interface HeroData {
   eyebrow: string;
   headline: {
     before: string;
-    italicBlue: string;
+    italicHighlight: string;
     after: string;
   };
   subtitle: string;
@@ -20,19 +31,20 @@ export interface HeroData {
     href: string;
   };
   highlights: HeroHighlight[];
+  showcase: HeroShowcaseItem[];
 }
 
 export const heroData: HeroData = {
-  eyebrow: "Software a medida • Buenos Aires",
+  eyebrow: "Estudio de Software · Buenos Aires",
   headline: {
-    before: "Creamos el software que tu empresa necesita para ",
-    italicBlue: "trabajar más simple",
+    before: "Software que se adapta a tu empresa, ",
+    italicHighlight: "no al revés",
     after: ".",
   },
   subtitle:
-    "Diseñamos y programamos plataformas web, aplicaciones móviles y automatizaciones claras, pensadas para la forma real en que opera tu equipo.",
+    "Diseñamos plataformas con IA, sistemas de comandas con bots en WhatsApp y webs autoadministrables listas para operar desde el primer día.",
   ctaPrimary: {
-    label: "Pedir presupuesto",
+    label: "Solicitar propuesta",
     href: "#contacto",
   },
   ctaSecondary: {
@@ -42,15 +54,47 @@ export const heroData: HeroData = {
   highlights: [
     {
       label: "100% código propio",
-      detail: "Sin licencias atadas ni costos por usuario.",
+      detail: "Sin licencias atadas.",
     },
     {
-      label: "Avances cada 15 días",
-      detail: "Probás el sistema funcionando desde el primer mes.",
+      label: "Entregas quincenales",
+      detail: "Avances reales en vivo.",
     },
     {
       label: "Trato directo",
-      detail: "Hablás mano a mano con quienes diseñan y programan.",
+      detail: "Sin intermediarios.",
+    },
+  ],
+  showcase: [
+    {
+      id: "restoit",
+      tabLabel: "RestoIT · La Isla",
+      slug: "restoit-la-isla",
+      image: "/projects/restoit-laisla.jpg",
+      imageAlt: "Panel de comandas RestoIT para Pizzería La Isla",
+      badgeTitle: "Bot WhatsApp · Pedido #5",
+      badgeSubtitle: "En preparación · Pizzería",
+      badgeMeta: "Comanda en vivo",
+    },
+    {
+      id: "informia",
+      tabLabel: "InformIA · Salud",
+      slug: "informia",
+      image: "/projects/informia.png",
+      imageAlt: "Plataforma InformIA de informes psicopedagógicos",
+      badgeTitle: "Baremos calculados",
+      badgeSubtitle: "Informe listo en Word",
+      badgeMeta: "IA Aplicada",
+    },
+    {
+      id: "lashesbel",
+      tabLabel: "LashesBel · Agenda",
+      slug: "lashesbel",
+      image: "/projects/lashesbel.jpg",
+      imageAlt: "Web profesional LashesBel con turnos por WhatsApp",
+      badgeTitle: "Turno solicitado",
+      badgeSubtitle: "Confirmación directa WhatsApp",
+      badgeMeta: "Web Autoadministrable",
     },
   ],
 };
