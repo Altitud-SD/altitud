@@ -131,36 +131,59 @@ const hasGallery = Boolean(study.gallery && study.gallery.length > 1);
     </section>
 
     <!-- Integrated Editorial Details (No Card Boxes) -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-20 sm:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         
         <!-- Left Rail: Client, Service & Country -->
-        <aside class="lg:col-span-4 divide-y divide-[#142442]/12 border-y border-[#142442]/12">
-          <div class="py-5">
-            <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] mb-1.5">
-              Cliente
-            </span>
-            <p class="text-[15.5px] font-bold text-[#142442]">
-              {study.client}
-            </p>
+        <aside class="lg:col-span-4 lg:sticky lg:top-8 divide-y divide-[#142442]/12 border-y border-[#142442]/12 bg-white/50 backdrop-blur-xs rounded-2xl px-5 sm:px-6 border-x shadow-[0_12px_36px_-22px_rgba(20,36,66,0.14)]">
+          <div class="py-5 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-white border border-[#142442]/10 p-1.5 flex items-center justify-center shrink-0 shadow-xs">
+              <img
+                src={`/logos/${study.slug}.png`}
+                alt={`Logo de ${study.client}`}
+                class="w-full h-full object-contain grayscale contrast-125"
+              />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#3682EB] mb-0.5">
+                Cliente
+              </span>
+              <p class="text-[16.5px] font-bold text-[#142442] leading-snug">
+                {study.client}
+              </p>
+            </div>
           </div>
 
-          <div class="py-5">
-            <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] mb-1.5">
-              Servicio
-            </span>
-            <p class="text-[15.5px] font-bold text-[#142442] leading-snug">
-              {study.service}
-            </p>
+          <div class="py-5 flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#FFE9DC]/80 border border-[#E85A3C]/20 text-[#E85A3C] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#E85A3C] mb-1">
+                Servicio
+              </span>
+              <p class="text-[15px] font-semibold text-[#142442] leading-snug">
+                {study.service}
+              </p>
+            </div>
           </div>
 
-          <div class="py-5">
-            <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5F708C] mb-1.5">
-              País
-            </span>
-            <p class="text-[15.5px] font-bold text-[#142442]">
-              {study.country}
-            </p>
+          <div class="py-5 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#DCEEFF]/80 border border-[#3682EB]/20 text-[#3682EB] flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5 0 4-4.03 4-9s-1.5-9-4-9m0 18c-2.5 0-4-4.03-4-9s1.5-9 4-9m-8.5 6h17m-17 6h17" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#3682EB] mb-0.5">
+                País
+              </span>
+              <p class="text-[16px] font-bold text-[#142442] leading-snug">
+                {study.country}
+              </p>
+            </div>
           </div>
         </aside>
 
@@ -185,17 +208,47 @@ const hasGallery = Boolean(study.gallery && study.gallery.length > 1);
           </div>
 
           <div class="py-6 sm:py-7">
-            <p class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#142442] mb-3.5">
-              Cambios positivos para el cliente
-            </p>
-            <ul class="space-y-2.5">
-              {study.positiveChanges.map((item) => (
-                <li class="flex items-start gap-3 text-[14.5px] text-[#142442] leading-relaxed">
-                  <span class="text-[#E85A3C] font-bold mt-0.5">—</span>
-                  <span>{item}</span>
-                </li>
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <p class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#142442]">
+                Cambios positivos para el cliente
+              </p>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5F708C]">
+                Impacto clave
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#142442]/10 rounded-2xl border border-[#142442]/10 bg-white/60 backdrop-blur-xs overflow-hidden">
+              {study.positiveChanges.map((item, idx) => (
+                <div class="p-5 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span
+                        class={`text-[28px] sm:text-[31px] font-bold tracking-[-0.03em] leading-none tabular-nums ${
+                          idx === 1 ? "text-[#3682EB]" : "text-[#E85A3C]"
+                        }`}
+                      >
+                        {item.metric}
+                      </span>
+                      <span class="text-[10.5px] font-bold tracking-widest text-[#5F708C]/80">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div
+                      class={`h-[2px] w-8 rounded-full mb-3 ${
+                        idx === 1 ? "bg-[#3682EB]/60" : "bg-[#E85A3C]/60"
+                      }`}
+                      aria-hidden="true"
+                    ></div>
+                    <h3 class="text-[14px] font-bold text-[#142442] leading-snug mb-1.5">
+                      {item.label}
+                    </h3>
+                    <p class="text-[13px] text-[#3B4D6B] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
@@ -222,9 +275,9 @@ const hasGallery = Boolean(study.gallery && study.gallery.length > 1);
     </section>
 
     <!-- Other Cases (Integrated Rows, No Boxes) -->
-    <section class="bg-gradient-to-br from-[#DCEEFF]/45 via-[#E8F3FF]/35 to-[#FFE9DC]/40 backdrop-blur-xs border-t border-white/70 py-16 sm:py-24">
+    <section class="bg-gradient-to-br from-[#DCEEFF]/45 via-[#E8F3FF]/35 to-[#FFE9DC]/40 backdrop-blur-xs border-t border-white/70 py-12 sm:py-16">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-[#142442]/10 mb-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#142442]/10 mb-8">
           <div>
             <p class="text-[12px] font-bold uppercase tracking-[0.14em] text-[#3682EB] mb-2">
               Portafolio
@@ -241,16 +294,17 @@ const hasGallery = Boolean(study.gallery && study.gallery.length > 1);
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
           {otherCases.map((other) => (
             <article class="group flex flex-col justify-between">
               <div>
-                <div class="mb-6">
+                <div class="mb-5">
                   <DeviceMockup
                     src={other.image}
                     alt={other.imageAlt}
                     type={other.mockupType}
                     domain={other.mockupDomain}
+                    size="compact"
                   />
                 </div>
                 <p class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#3682EB] mb-1.5">

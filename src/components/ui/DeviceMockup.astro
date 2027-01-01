@@ -4,16 +4,17 @@ interface Props {
   alt: string;
   type: "browser" | "mobile";
   domain?: string;
-  size?: "card" | "hero";
+  size?: "card" | "compact" | "hero";
   imgId?: string;
 }
 
 const { src, alt, type, size = "card", imgId } = Astro.props;
 const isHero = size === "hero";
+const isCompact = size === "compact";
 ---
 
 {type === "browser" ? (
-  <div class={`w-full mx-auto select-none ${isHero ? "max-w-4xl" : "max-w-xl"}`}>
+  <div class={`w-full mx-auto select-none ${isHero ? "max-w-4xl" : isCompact ? "max-w-[440px]" : "max-w-xl"}`}>
     <!-- Laptop Lid / Display -->
     <div class="relative mx-auto w-[92%] rounded-t-[18px] sm:rounded-t-[22px] bg-[#161922] p-[8px] sm:p-[11px] pb-[10px] sm:pb-[13px] shadow-[0_20px_50px_-15px_rgba(16,24,40,0.35)] ring-1 ring-white/15">
       <!-- Subtle Webcam Dot -->
@@ -42,7 +43,7 @@ const isHero = size === "hero";
 ) : (
   <div class={`w-full mx-auto flex justify-center select-none ${isHero ? "py-2" : ""}`}>
     <!-- Realistic Smartphone Body (Taller Classic iPhone Proportions + Dynamic Island) -->
-    <div class={`relative ${isHero ? "w-[260px] sm:w-[295px]" : "w-[210px] sm:w-[235px]"} aspect-[9/17.5] rounded-[36px] sm:rounded-[40px] bg-[#161922] p-[8px] sm:p-[10px] shadow-[0_28px_55px_-14px_rgba(16,24,40,0.42),0_0_0_1px_rgba(255,255,255,0.18)]`}>
+    <div class={`relative ${isHero ? "w-[260px] sm:w-[295px]" : isCompact ? "w-[168px] sm:w-[186px]" : "w-[210px] sm:w-[235px]"} aspect-[9/17.5] rounded-[36px] sm:rounded-[40px] bg-[#161922] p-[8px] sm:p-[10px] shadow-[0_28px_55px_-14px_rgba(16,24,40,0.42),0_0_0_1px_rgba(255,255,255,0.18)]`}>
       <!-- Side Hardware Buttons -->
       <span class="absolute -left-[2.5px] top-[20%] w-[2.5px] h-6 rounded-l-sm bg-[#2D3342]" aria-hidden="true"></span>
       <span class="absolute -left-[2.5px] top-[29%] w-[2.5px] h-10 rounded-l-sm bg-[#2D3342]" aria-hidden="true"></span>

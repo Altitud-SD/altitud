@@ -4,6 +4,12 @@ export interface CaseGalleryItem {
   alt: string;
 }
 
+export interface CasePositiveChange {
+  metric: string;
+  label: string;
+  description: string;
+}
+
 export interface CaseStudyItem {
   slug: string;
   name: string;
@@ -16,7 +22,7 @@ export interface CaseStudyItem {
   longDescription: string;
   objective: string;
   solution: string;
-  positiveChanges: string[];
+  positiveChanges: CasePositiveChange[];
   image: string;
   imageAlt: string;
   gallery?: CaseGalleryItem[];
@@ -35,24 +41,36 @@ export const caseStudiesData = {
     {
       slug: "la-isla",
       name: "La Isla",
-      client: "Pizzería La Isla",
-      forWhom: "Para Pizzería La Isla",
+      client: "La Isla",
+      forWhom: "Para local gastronómico",
       country: "Argentina",
-      service: "Plataforma de Gestión, Bot WhatsApp & Analítica IA",
+      service: "Plataforma de Gestión, Bot WhatsApp & Analítica de Datos",
       shortDescription:
-        "Sistema centralizado de pedidos, bot en WhatsApp, panel analítico basado en datos, predicciones de demanda y un agente propio para consultar por el negocio.",
+        "Sistema centralizado de pedidos y catálogo, bot en WhatsApp, panel analítico y de predicciones basado en datos.",
       subtitle:
-        "Gestión integral de pedidos con bot en WhatsApp, panel analítico basado en datos, predicciones y agente propio de IA.",
+        "Gestión integral de pedidos con bot en WhatsApp y panel analítico de rendimiento y predicciones basado en datos.",
       longDescription:
-        "Desarrollamos una plataforma integral para Pizzería La Isla que centraliza la toma de pedidos, el catálogo de productos y promociones, el panel de comandas por sector y el control de caja junto a un chatbot de WhatsApp. Además, incorpora un panel analítico basado en datos reales con predicciones de ventas e insumos y un agente de IA propio para consultar sobre el rendimiento del negocio.",
+        "Desarrollamos una plataforma integral para la operación diaria de un local gastronómico que centraliza la toma de pedidos, el catálogo de productos y promociones, el panel de comandas por sector y el control de caja junto a un bot de WhatsApp. Además, incorpora un panel analítico basado en datos reales con métricas de rendimiento y predicciones de ventas e insumos.",
       objective:
-        "Ordenar el flujo completo de pedidos en horas pico, reducir errores entre atención y cocina, y brindar visibilidad estratégica con datos reales, pronósticos y asistencia inteligente.",
+        "Ordenar el flujo completo de pedidos en horas pico, reducir errores entre atención y cocina, y brindar visibilidad estratégica del negocio mediante datos reales y pronósticos.",
       solution:
-        "Implementamos toma de pedidos web, bot automático en WhatsApp con derivación manual, comandas por sector, control de caja, panel de estadísticas con predicciones de demanda y un agente propio para responder consultas operativas del local.",
+        "Implementamos toma de pedidos web, bot automático en WhatsApp con derivación manual, comandas por sector, control de caja y un panel estadístico con predicciones de demanda basadas en el historial de ventas.",
       positiveChanges: [
-        "Toma automática de pedidos por WhatsApp con transición fluida a atención humana cuando se necesita.",
-        "Panel analítico basado en datos reales con seguimiento de metas, margen bruto, ticket promedio y consumo de insumos.",
-        "Módulo de predicciones de ventas y demanda proyectada de materias primas, junto a un agente propio de IA para consultar y obtener recomendaciones sobre el negocio.",
+        {
+          metric: "24/7",
+          label: "Atención en WhatsApp",
+          description: "Toma automática de pedidos en todo momento con derivación fluida a atención humana cuando hace falta.",
+        },
+        {
+          metric: "1 panel",
+          label: "Operación unificada",
+          description: "Pedidos web, bot de WhatsApp, comandas por sector, caja, estadísticas y predicciones en un solo lugar.",
+        },
+        {
+          metric: "360°",
+          label: "Analítica y predicciones",
+          description: "Seguimiento de metas, margen bruto, ticket promedio y demanda proyectada de insumos con datos reales.",
+        },
       ],
       image: "/projects/la-isla/la-isla-pedidos.jpg",
       imageAlt: "Toma de pedidos y catálogo digital",
@@ -85,7 +103,7 @@ export const caseStudiesData = {
         {
           label: "Panel analítico",
           src: "/projects/la-isla/la-isla-estadisticas.jpg",
-          alt: "Panel analítico con métricas de rendimiento, metas y consejos de IA",
+          alt: "Panel analítico con métricas de rendimiento, márgenes y metas del local",
         },
         {
           label: "Predicciones",
@@ -99,24 +117,36 @@ export const caseStudiesData = {
     },
     {
       slug: "informia",
-      name: "Informia",
+      name: "InformIa",
       client: "Profesionales de Psicopedagogía",
-      forWhom: "Para consultorios de psicopedagogía",
+      forWhom: "Para psicopedagogos",
       country: "Argentina",
       service: "Plataforma Web con IA & Cálculo Automatizado",
       shortDescription:
         "Plataforma inteligente para redactar informes evolutivos y de tests con cálculo automático de baremos y exportación a Word.",
       subtitle: "Redacción asistida por inteligencia artificial y cálculo automático de evaluaciones psicopedagógicas.",
       longDescription:
-        "Informia es una herramienta especializada diseñada para agilizar el trabajo documental de psicopedagogos. Permite cargar modelos de informes propios que son analizados con inteligencia artificial para redactar nuevos documentos a partir de notas escritas o habladas, además de procesar datos de tests y exportar el documento final en formato Word.",
+        "Herramienta especializada diseñada para agilizar el trabajo documental de psicopedagogos. Permite cargar modelos de informes propios que son analizados con inteligencia artificial para redactar nuevos documentos a partir de notas escritas o habladas, además de procesar datos de tests y exportar el documento final en formato Word.",
       objective:
         "Reducir drásticamente el tiempo destinado a la redacción manual de informes evolutivos y evitar errores en el cálculo de puntajes y baremos clínicos.",
       solution:
         "Creamos una aplicación web con análisis de plantillas propias mediante IA, carga guiada de puntuaciones de tests con cálculo automático de resultados/baremos y generación directa de archivos Word listos para descargar.",
       positiveChanges: [
-        "Redacción ágil de informes evolutivos a partir de notas breves escritas o dictadas.",
-        "Cálculo automático y preciso de resultados y baremos de cada evaluación.",
-        "Descarga inmediata del informe terminado en Word manteniendo el estilo profesional del especialista.",
+        {
+          metric: "3/3",
+          label: "Estilo propio aprendido",
+          description: "Analiza modelos de informes propios para redactar nuevos documentos desde notas escritas o habladas.",
+        },
+        {
+          metric: "100%",
+          label: "Baremos automáticos",
+          description: "Cálculo automático y preciso de resultados y baremos en baterías clínicas estandarizadas.",
+        },
+        {
+          metric: "1 clic",
+          label: "Exportación a Word",
+          description: "Descarga inmediata en formato .docx con encabezado y firma profesional listos para entregar.",
+        },
       ],
       image: "/projects/informia.png",
       imageAlt: "Plataforma de gestión de informes clínicos",
@@ -162,9 +192,9 @@ export const caseStudiesData = {
     },
     {
       slug: "lashesbel",
-      name: "Lashesbel",
-      client: "Estudio Lashesbel",
-      forWhom: "Para estudio de estética Lashesbel",
+      name: "LashesBel",
+      client: "Estudio LashesBel",
+      forWhom: "Para estudio de estética",
       country: "Argentina",
       service: "Web Autoadministrable & Agenda WhatsApp",
       shortDescription:
@@ -177,9 +207,21 @@ export const caseStudiesData = {
       solution:
         "Desarrollamos un sitio web adaptable con panel simple para editar horarios, precios y reseñas, conectado a un selector interactivo de turnos que genera el mensaje listo para confirmar por WhatsApp.",
       positiveChanges: [
-        "Actualización rápida y autónoma de horarios disponibles, tarifas y reseñas.",
-        "Presentación clara de trabajos realizados, servicios e información de contacto.",
-        "Solicitud directa de turnos por WhatsApp con día, horario y servicio preseleccionados.",
+        {
+          metric: "100%",
+          label: "Autoadministrable",
+          description: "Actualización rápida y autónoma de horarios disponibles, tarifas y promociones vigentes.",
+        },
+        {
+          metric: "5 ★",
+          label: "Confianza visual",
+          description: "Galería de trabajos realizados e integración de reseñas verificadas de clientas.",
+        },
+        {
+          metric: "1 paso",
+          label: "Turnos por WhatsApp",
+          description: "Selector interactivo con día, horario y servicio preseleccionados listo para confirmar.",
+        },
       ],
       image: "/projects/lashesbel/lashesbel-portada.jpg",
       imageAlt: "Web profesional con agenda de turnos",
@@ -222,22 +264,34 @@ export const caseStudiesData = {
       slug: "espacio-octubre",
       name: "Espacio Octubre",
       client: "Consultorio Espacio Octubre",
-      forWhom: "Para consultorio Espacio Octubre",
+      forWhom: "Para consultorio",
       country: "Argentina",
       service: "Sitio Web Institucional de Salud",
       shortDescription:
         "Web profesional para consultorio interdisciplinario con detalle de disciplinas, equipo y contacto directo con cada profesional.",
       subtitle: "Plataforma informativa clara para conectar pacientes con profesionales de salud mental presencial y virtual.",
       longDescription:
-        "Construimos el sitio institucional de Espacio Octubre, un consultorio de salud mental integral ubicado en Bernal que brinda atención presencial y virtual. La web organiza de manera clara las disciplinas terapéuticas, el perfil del equipo interdisciplinario, preguntas frecuentes e información de contacto directo.",
+        "Construimos el sitio institucional de un consultorio de salud mental integral ubicado en Bernal que brinda atención presencial y virtual. La web organiza de manera clara las disciplinas terapéuticas, el perfil del equipo interdisciplinario, preguntas frecuentes e información de contacto directo.",
       objective:
         "Brindar un canal institucional cálido y confiable donde los pacientes comprendan el enfoque del consultorio y accedan fácilmente al contacto de cada profesional.",
       solution:
         "Diseñamos una arquitectura web clara y accesible con secciones dedicadas a especialidades, equipo profesional, modalidad de atención, preguntas frecuentes y derivación directa a turnos.",
       positiveChanges: [
-        "Acceso directo y ordenado al contacto de cada profesional del consultorio.",
-        "Presentación formal de las disciplinas, modalidades de atención e historia del espacio.",
-        "Mejor orientación inicial para nuevos pacientes antes de su primera consulta.",
+        {
+          metric: "100%",
+          label: "Contacto por profesional",
+          description: "Acceso directo y ordenado al canal de turnos de cada especialista del consultorio.",
+        },
+        {
+          metric: "2",
+          label: "Modalidades claras",
+          description: "Información precisa sobre atención presencial en Bernal y sesiones virtuales.",
+        },
+        {
+          metric: "1 lugar",
+          label: "Orientación integral",
+          description: "Disciplinas terapéuticas, equipo, historia y preguntas frecuentes reunidos con claridad.",
+        },
       ],
       image: "/projects/espacio-octubre/espacio-octubre-inicio.jpg",
       imageAlt: "Sitio web institucional de salud mental integral",
@@ -283,25 +337,37 @@ export const caseStudiesData = {
     },
     {
       slug: "volver-a-vernos",
-      name: "Volver a vernos",
-      client: "Volver a vernos (Organizadora de eventos)",
-      forWhom: "Para la organizadora de eventos Volver a vernos",
+      name: "Volver a Vernos",
+      client: "Volver a Vernos",
+      forWhom: "Para organizadora de eventos",
       country: "Argentina",
       service: "Tarjetas Digitales Interactivas a Medida",
       shortDescription:
-        "Diseñamos y desarrollamos invitaciones digitales personalizadas para los eventos de la organizadora Volver a vernos, con itinerario, mapas y confirmación por WhatsApp.",
+        "Diseñamos y desarrollamos invitaciones digitales personalizadas para casamientos, fiestas de 15 y eventos sociales, con itinerario, mapas y confirmación por WhatsApp.",
       subtitle:
-        "Invitaciones digitales a medida desarrolladas para la organizadora de eventos Volver a vernos.",
+        "Invitaciones digitales interactivas a medida para casamientos, fiestas de 15 y celebraciones sociales.",
       longDescription:
-        "Creamos tarjetas digitales interactivas para Volver a vernos, una organizadora de eventos especializada en casamientos, fiestas de 15 y celebraciones sociales. Cada invitación es diseñada y programada a medida por nuestro equipo con música ambiental, cuenta regresiva, itinerario, mapas, historia en fotos, sugerencias de música, regalos y confirmación de asistencia por WhatsApp.",
+        "Creamos tarjetas digitales interactivas para una organizadora de eventos especializada en casamientos, fiestas de 15 y celebraciones sociales. Cada invitación es diseñada y programada a medida por nuestro equipo con música ambiental, cuenta regresiva, itinerario, mapas, historia en fotos, regalos y confirmación de asistencia por WhatsApp.",
       objective:
         "Brindar a la organizadora de eventos un producto digital distintivo y personalizable para entregar a sus clientes, centralizando toda la información y confirmaciones desde el celular.",
       solution:
         "Desarrollamos invitaciones web mobile-first con diseño editorial a medida, cuenta regresiva en vivo, cronograma, integración con Google Maps y Calendar, lista de regalos, sugerencias musicales y confirmación de asistencia por WhatsApp.",
       positiveChanges: [
-        "La organizadora ofrece a cada pareja o anfitrión una invitación digital única y completamente personalizada.",
-        "Todos los detalles del evento (fecha, ubicación, itinerario, dress code, regalos y música) reunidos en un solo enlace.",
-        "Confirmación rápida de asistencia y restricciones alimentarias directamente por WhatsApp.",
+        {
+          metric: "1 enlace",
+          label: "Todo en el celular",
+          description: "Fecha, ubicación, itinerario, cuenta regresiva, regalos y galería reunidos en un solo lugar.",
+        },
+        {
+          metric: "1 clic",
+          label: "Confirmación WhatsApp",
+          description: "Confirmación rápida de asistencia y restricciones alimentarias enviada directo por mensaje.",
+        },
+        {
+          metric: "100%",
+          label: "Diseño a medida",
+          description: "Cada pareja o anfitrión recibe una invitación digital única y personalizada por la organizadora.",
+        },
       ],
       image: "/projects/volver-a-vernos/vv-portada.jpg",
       imageAlt: "Invitación digital interactiva para eventos",

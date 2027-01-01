@@ -15,17 +15,17 @@ export interface ClientReview {
 
 export const clientsData = {
   eyebrow: "Clientes & Reseñas",
-  titleBefore: "Equipos y profesionales que ",
+  titleBefore: "Empresas y profesionales que ",
   titleItalic: "confían",
   titleAfter: " en nuestro trabajo",
   subtitle:
     "Cada proyecto nace de entender el día a día real de quien lo va a usar.",
   logos: [
-    { name: "La Isla", logo: "/logos/la-isla.png", alt: "Logo de La Isla" },
-    { name: "Lashesbel", logo: "/logos/lashesbel.png", alt: "Logo de Lashesbel" },
+    { name: "LashesBel", logo: "/logos/lashesbel.png", alt: "Logo de LashesBel" },
     { name: "Espacio Octubre", logo: "/logos/espacio-octubre.png", alt: "Logo de Espacio Octubre" },
-    { name: "Volver a vernos", logo: "/logos/volver-a-vernos.png", alt: "Logo de Volver a vernos" },
-    { name: "Informia", logo: "/logos/informia.png", alt: "Logo de Informia" },
+    { name: "Volver a Vernos", logo: "/logos/volver-a-vernos.png", alt: "Logo de Volver a Vernos" },
+    { name: "La Isla", logo: "/logos/la-isla.png", alt: "Logo de La Isla" },
+    { name: "InformIa", logo: "/logos/informia.png", alt: "Logo de InformIa" },
   ] as ClientLogo[],
   reviews: [
     {
@@ -43,7 +43,7 @@ export const clientsData = {
         "“Puedo cargar mis horarios, precios y trabajos realizados de forma súper simple, y mis clientas eligen día y horario para pedirme turno directo por WhatsApp.”",
       author: "Belén",
       role: "Fundadora",
-      company: "Lashesbel",
+      company: "LashesBel",
       initials: "LB",
     },
     {
